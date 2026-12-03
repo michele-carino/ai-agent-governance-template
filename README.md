@@ -2,6 +2,49 @@
 
 A stack-agnostic project template built for deterministic, AI-assisted software engineering. It pairs a spec-driven agent operational contract (`AGENTS.md`) with mechanical verification gates (`justfile` + `.githooks/`) and targeted human-in-the-loop checkpoints to keep LLM-generated code atomic, verifiable, and always deployable.
 
+## Quick Start
+
+1. **Initialize Documentation & Implementation:**
+   - Copy template files (`.dist` extensions) to their target files:
+     ```bash
+     cp ARCHITECTURE.md.dist ARCHITECTURE.md      # Domain invariants template
+     cp STACK.md.dist STACK.md                    # Technology stack template
+     cp stack.just.dist stack.just                # Just implementation template
+     cp .env.dist .env                            # Environment variables template
+     # If using Docker:
+     cp compose.stack.yml.dist compose.stack.yml  # Docker services template
+     ```
+   - Edit each file with your project-specific details:
+     - `ARCHITECTURE.md`: domain invariants and structural rules
+     - `STACK.md`: technology stack and tooling configuration
+     - `stack.just`: implement `lint` and `test` commands for your stack
+     - `.env`: set environment variables (UID, GID, etc.)
+     - `compose.stack.yml`: customize Docker services for your stack
+
+2. **Activate Verification Harness:**
+   ```bash
+   just setup
+   ```
+
+3. **Start Development Workflow:**
+   - Write requirements in `specs/draft.md` (your natural language)
+   - Refine with agent → promotes to `specs/active.md` (English, structured)
+   - Agent implements minimal slice, runs `just check` (lint + test)
+   - Commit & archive when all acceptance criteria are satisfied
+
+4. **Maintain Documentation:**
+   - Update `ARCHITECTURE.md` when adding new domain concepts or structural rules
+   - Update `STACK.md` when changing technologies or tooling
+   - Keep both files factual and current — agents read them before every execution step
+
+5. **Verify Everything Works:**
+   ```bash
+   just --list          # See all available commands
+   just check          # Run full verification pipeline (lint + test)
+   ```
+
+**Example Project:** For a hands-on example of a configured project, check out the `sample` branch which contains a complete Conway's Game of Life implementation with browser-based UI, demonstrating how to use this repository in practice.
+
 ## Core Philosophy: One Loop, Two Task Types
 
 Every change — whether a new feature or a structural cleanup — runs through the **exact same spec-gated workflow** defined in `AGENTS.md` (refine `specs/draft.md` -> promote to `specs/active.md` -> declare minimal `Target files` -> pass `just check` -> commit & archive). The discipline lies in separating **what** you specify in each increment:
@@ -112,62 +155,6 @@ Write `ARCHITECTURE.md` strictly as a **factual, non-opinionated topographic map
 - **DO document binary facts:** Where files live (`src/domain/`, `src/adapters/`), which imports are forbidden, exact domain entity names, silent invariants (e.g., integer cents for money, mandatory `TenantId`), and how dependencies are wired today.
 - **DO NOT document design philosophy or future plans:** No SOLID/DRY slogans, no *"we are migrating from X to Y"*, no *"keep functions under 20 lines"*, and no architectural rationales (*"because of Z"*). Style rules belong in `just lint`; structural improvements belong in dedicated refactoring specs.
 
-## Project Setup & Quickstart
 
-### 1. Initialize Documentation & Implementation
-Before starting development, create the required documentation and implementation files:
-
-```bash
-# If ARCHITECTURE.md doesn't exist, create it from template
-cp ARCHITECTURE.md.dist ARCHITECTURE.md
-# Edit ARCHITECTURE.md with your domain invariants
-
-# If STACK.md doesn't exist, create it from template  
-cp STACK.md.dist STACK.md
-# Edit STACK.md with your technology stack details
-
-# If stack.just doesn't exist, create it from template
-cp stack.just.dist stack.just
-# Edit stack.just to implement lint and test commands for your stack
-
-# If using Docker (see STACK.md), create stack-specific compose file
-cp compose.stack.yml.dist compose.stack.yml
-# Edit compose.stack.yml with your stack-specific services
-```
-
-**Crucial:** These files are mandatory for agent operation. Keep them updated as your project evolves.
-
-**Implementation Rule:** `stack.just` must implement all recipes referenced in `justfile` that are not already defined there (primarily `lint` and `test`), plus any stack-specific recipes needed for your project. For Docker-based stacks, `stack.just` should reference both `compose.yml` (base) and `compose.stack.yml` (stack-specific) using `docker compose -f compose.yml -f compose.stack.yml`.
-
-### 2. Activate Verification Harness
-```bash
-# Set up Git hooks and verify system dependencies
-just setup
-```
-
-### 3. Start Development Workflow
-1. **Write requirements** in `specs/draft.md` (in your natural language)
-2. **Refine with agent** → promotes to `specs/active.md` (English, structured)
-3. **Agent implements** minimal slice, runs `just check` (lint + test)
-4. **Commit & archive** when all acceptance criteria are satisfied
-
-### 4. Maintain Documentation
-- Update `ARCHITECTURE.md` when adding new domain concepts or structural rules
-- Update `STACK.md` when changing technologies or tooling
-- Keep both files factual and current — agents read them before every execution step
-
-### 5. Verify Everything Works
-```bash
-# See all available commands
-just --list
-
-# Run the full verification pipeline
-just check
-
-# This runs the verification harness defined in your stack:
-# 1. just lint → runs the linter configured for your stack
-# 2. just test → runs the test suite configured for your stack
-# Both must pass with exit code 0
-```
 
 
