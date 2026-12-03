@@ -1,0 +1,12 @@
+name: "${BASENAME:-mitch-ai-survival-recipe}"
+
+services:
+  spec-lint:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: davidanson/markdownlint-cli2:v0.24.2
+    profiles: ["tools"]
+    working_dir: /workdir
+    volumes:
+      - ./specs:/workdir/specs:ro
+      - ./.markdownlint-cli2.jsonc:/workdir/.markdownlint-cli2.jsonc:ro
+    command: ["specs/**/*.md"]

@@ -1,0 +1,58 @@
+# System Architecture & Domain Invariants
+
+> **Agent Directive:** This document is a factual map of existing module boundaries, canonical names, and hard invariants. Use it strictly to place new files correctly and avoid illegal dependencies during **Phase 1 (Green)**. Do NOT refactor existing code to match ideal patterns unless explicitly instructed in a dedicated refactoring task.
+
+<!--
+  USAGE INSTRUCTIONS (remove this block when filling out this file):
+  - Keep this file under 80–100 lines: document only factual boundaries and invariants
+    that cannot be inferred from a single file.
+  - Describe the CURRENT physical structure and hard constraints, NOT aspirational patterns
+    or design philosophies (which trigger unwanted refactoring by agents).
+-->
+
+## 1. Directory Map & Dependency Rules
+<!--
+  WHAT TO PUT HERE:
+  - Physical root directories and what lives in each.
+  - Explicit import prohibitions (binary rules: who MUST NOT import whom).
+
+  EXAMPLE:
+  - `src/domain/` — Pure business entities and rules. **Forbidden imports:** external libraries, I/O, `application/`, `adapters/`.
+  - `src/application/` — Use-case orchestration. **Forbidden imports:** concrete classes from `adapters/`.
+  - `src/adapters/` — HTTP handlers, DB repositories, external clients. **Forbidden imports:** other sibling adapters directly.
+  - `tests/` — Mirrors `src/` directory layout.
+-->
+
+## 2. Canonical Domain Glossary
+<!--
+  WHAT TO PUT HERE:
+  - Exact nouns the agent must reuse across classes, functions, tests, and commits (eliminates synonyms).
+  - Factual state/lifecycle constraints for each entity.
+
+  EXAMPLE:
+  - **Order:** Confirmed customer purchase request. Immutable once `status == SETTLED`.
+  - **LedgerEntry:** Append-only accounting record created upon settlement. Never updated or deleted; corrections require a compensating entry.
+  - **TenantId:** Mandatory isolation identifier required on every entity and repository query.
+-->
+
+## 3. Non-Negotiable Invariants
+<!--
+  WHAT TO PUT HERE:
+  - Silent rules that must never be broken when writing new code.
+
+  EXAMPLE:
+  1. **Money representation:** Store and compute monetary amounts as integer minor units (cents) + ISO-4217 currency code. Never use `float` or `double`.
+  2. **Idempotency:** Every command handler in `application/` must accept an `idempotency_key` and safely ignore duplicate executions.
+  3. **Tenant isolation:** No repository query may execute without an explicit `TenantId` filter.
+-->
+
+## 4. Wiring & Entrypoints
+<!--
+  WHAT TO PUT HERE:
+  - Factual entrypoints and how dependencies are connected today (no design rationale or "because of Z" prose).
+
+  EXAMPLE:
+  - **Entrypoint:** `src/main.*` (manual dependency wiring; do not introduce a DI container).
+  - **Persistence mapping:** ORM/DB schemas live exclusively in `adapters/persistence/` and map explicitly to/from `domain/` entities.
+  - **Error handling:** Expected domain failures return typed error values rather than raising generic exceptions.
+-->

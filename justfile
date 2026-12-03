@@ -1,0 +1,28 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+[private]
+default:
+    @just --list
+
+# Activate git hooks
+setup:
+    @test -f .env || (cp .env.dist .env && echo "Created .env from .env.dist")
+    @echo "Verify Docker: $(shell docker compose version 2>/dev/null || echo 'Docker Compose not available')"
+    @echo "Update UID/GID in .env if needed (current: $(shell id -u)/$(shell id -g))"
+
+# Spec linter
+spec-lint *files:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    targets="{{files}}"
+    if [ -z "$targets" ]; then
+        targets="specs/**/*.md"
+    fi
+    docker compose run --rm spec-lint --fix $targets
+    echo "✅ Spec files linted"
+
+# Complete pipeline
+check: lint test
+    @echo "✅ All checks passed."
+
+import 'stack.just'

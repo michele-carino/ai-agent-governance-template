@@ -1,0 +1,28 @@
+# Stack-specific implementation for the verification harness
+#
+# This file is imported by `justfile` and must implement all recipes
+# referenced in `justfile` that are not already defined there.
+#
+# Required recipes (referenced in `justfile`):
+# - `lint` — Static analysis and formatting
+# - `test` — Test suite execution
+#
+# Additional stack-specific recipes can be added as needed.
+
+# Static check and formatting
+lint:
+    @echo "⚠️ [TEMPLATE] Configure your lint command in stack.just"
+    @exit 1
+
+# Test suite execution
+test:
+    @echo "⚠️ [TEMPLATE] Configure your test command in stack.just"
+    @exit 1
+
+# Optional: Add stack-specific recipes below
+# Example:
+# build:
+#     @echo "Building stack-specific artifacts..."
+#
+# clean:
+#     @echo "Cleaning stack-specific artifacts..."

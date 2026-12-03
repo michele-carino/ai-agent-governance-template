@@ -1,0 +1,235 @@
+# Stack Implementation Template
+
+<!--
+  COPY THIS FILE TO STACK.md AND CUSTOMIZE FOR YOUR TECH STACK
+  This template documents a stack implementation for the verification harness.
+  Replace all placeholder content with your specific technology details.
+-->
+
+## Technology Stack
+<!-- Replace with your technology choices -->
+- **Language:** {{LANGUAGE}} (e.g., JavaScript, Python, Rust, etc.)
+- **Linter:** {{LINTER_TOOL}} (e.g., ESLint, ruff, clippy)
+- **Test framework:** {{TEST_FRAMEWORK}} (e.g., Jest, pytest, cargo test)
+- **Containerization/Environment:** {{ENVIRONMENT}} (e.g., Docker Compose, native, virtualenv)
+
+## Important Rules
+<!-- Stack-specific rules that agents must follow -->
+- **Command syntax:** {{SPECIFIC_COMMAND_SYNTAX}} (e.g., Use `docker compose` not `docker-compose`)
+- **Environment variables:** Services require {{ENV_VARS}} from `.env`
+- **Setup:** Copy `.env.dist` to `.env` and adjust for your system
+- **Docker configuration:** Stack-specific services go in `compose.stack.yml` (extends `compose.yml`)
+
+## File Structure & Responsibilities
+
+### `stack.just` – Stack-Specific Implementation
+
+**For Docker-based stacks (using layered configuration):**
+```makefile
+# {{TECH_STACK_NAME}} project linting and testing
+lint:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm {{LINT_SERVICE}}
+
+test:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm {{TEST_SERVICE}}
+```
+
+**For non-Docker stacks (native execution):**
+```makefile
+# {{TECH_STACK_NAME}} project linting and testing
+lint:
+    @cd {{PROJECT_DIR}} && {{LINT_COMMAND_NATIVE}}  # e.g., npx eslint .
+
+test:
+    @cd {{PROJECT_DIR}} && {{TEST_COMMAND_NATIVE}}  # e.g., npx jest
+```
+
+- Implements the `lint` and `test` commands for this tech stack
+- Can be replaced for different tech stacks while keeping `justfile` unchanged
+- **Docker stacks:** Merge base (`compose.yml`) and stack-specific (`compose.stack.yml`) configurations
+- **Non-Docker stacks:** Execute commands directly in the project directory
+
+### Docker Compose Configuration (Layered – if using Docker)
+
+#### `compose.yml` – Base Services (Stack-Agnostic)
+<!-- Contains only generic services that apply to any stack -->
+- `spec-lint`: Runs markdownlint on specification files (standard)
+- Services use environment variables from `.env` for proper configuration
+- **Do not add stack-specific services here** – use `compose.stack.yml` instead
+
+#### `compose.stack.yml.dist` – Template for Stack-Specific Services
+<!-- Copy to compose.stack.yml and customize for your stack -->
+```yaml
+services:
+  {{LINT_SERVICE}}:
+    user: "${UID:-1000}:${GID:-1000}"  # Run as host user to avoid permission issues
+    image: {{DOCKER_IMAGE}}
+    profiles: ["tools"]
+    working_dir: /workdir/{{PROJECT_DIR}}
+    volumes:
+      - ./{{PROJECT_DIR}}:/workdir/{{PROJECT_DIR}}
+    command: ["sh", "-c", "{{LINT_COMMAND_IN_CONTAINER}}"]
+
+  {{TEST_SERVICE}}:
+    user: "${UID:-1000}:${GID:-1000}"  # Run as host user to avoid permission issues
+    image: {{DOCKER_IMAGE}}
+    profiles: ["tools"]
+    working_dir: /workdir/{{PROJECT_DIR}}
+    volumes:
+      - ./{{PROJECT_DIR}}:/workdir/{{PROJECT_DIR}}
+    command: ["sh", "-c", "{{TEST_COMMAND_IN_CONTAINER}}"]
+```
+- Contains stack-specific services that extend/override base configuration
+- Created from this template – copy to `compose.stack.yml` and customize
+- Can be customized per project without modifying the base configuration
+
+#### `stack.just` – Implementation with Layered Configuration
+```makefile
+# {{TECH_STACK_NAME}} project linting and testing
+lint:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm {{LINT_SERVICE}}
+
+test:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm {{TEST_SERVICE}}
+```
+- Merges base configuration (`compose.yml`) with stack-specific configuration (`compose.stack.yml`)
+- References services defined in `compose.stack.yml`
+
+### `.env.dist` → `.env`
+```bash
+# Configuration for {{TECH_STACK_NAME}}
+# Copy to .env and adjust for your system
+# For Docker-based stacks, include host user/group IDs:
+UID=1000
+GID=1000
+# Add other stack-specific configuration below
+{{KEY1}}={{VALUE1}}
+{{KEY2}}={{VALUE2}}
+```
+Required for service configuration and permissions.
+
+### Permission Management (Docker Stacks)
+When Docker containers write files to mounted volumes (e.g., linters that auto-fix, test coverage reports), they should run with the same user/group IDs as the host system to avoid permission issues:
+
+1. **Set host IDs in `.env`:** Define `UID` and `GID` with your system's user/group IDs
+2. **Map container user:** In `compose.stack.yml`, use `user: "${UID:-1000}:${GID:-1000}"` for each service
+3. **Default fallback:** The `:-1000` syntax provides defaults if `.env` is missing
+
+This ensures files created/modified by containers (e.g., `node_modules/`, formatted files, test artifacts) remain accessible to the host user.
+
+## Setup & Usage
+
+### 1. Initial Setup
+```bash
+cp .env.dist .env  # Adjust configuration as needed
+# If using Docker, create stack-specific compose file
+cp compose.stack.yml.dist compose.stack.yml  # Customize for your stack
+just setup         # Verifies dependencies
+```
+
+### 2. Daily Workflow
+- `just lint` → Runs {{LINTER_TOOL}} (via {{ENVIRONMENT}})
+- `just test` → Runs {{TEST_FRAMEWORK}} (via {{ENVIRONMENT}})
+- `just check` → Runs both `lint` and `test` (mandatory gate)
+
+### 3. Git Hooks (Automatic)
+- `pre-commit`: Runs `just lint`
+- `pre-push`: Runs `just test`
+
+## Stack-Specific Constraints
+
+### Environment Issues
+If {{ENVIRONMENT}} access is restricted (common in agent sandboxes):
+1. **Detect immediately:** {{COMMAND}} commands fail with permission/availability errors
+2. **Check configuration:** Ensure environment variables and dependencies are set correctly
+3. **Fallback options:** Present user with: "{{ENVIRONMENT}} unavailable. Proceed with: a) Simplified validation, b) Manual execution needed, c) Adjust configuration?"
+
+### Version Compatibility
+- Uses {{RUNTIME_VERSION}} for execution
+- Some packages may warn about compatibility issues
+- Test environment requirements: {{TEST_ENVIRONMENT_REQUIREMENTS}}
+
+## Project Structure Example
+```
+{{PROJECT_DIR}}/           # Project directory
+├── {{MAIN_ENTRYPOINT}}    # Main application file
+├── {{CONFIG_FILES}}       # Configuration files
+├── {{SOURCE_FILES}}       # Source code
+└── {{TEST_DIR}}/          # Test files
+```
+
+## Adding New Projects
+1. Create project directory with appropriate structure
+2. Add linter, formatter, test configurations
+3. **If using Docker:** Update `compose.stack.yml` with new services (or modify existing ones)
+4. Ensure `stack.just` commands reference the correct services
+5. **If starting a new stack:** Copy `compose.stack.yml.dist` to `compose.stack.yml` and customize
+
+## Complete Examples
+
+### Example 1: JavaScript with Docker Compose
+
+**Technology Stack:**
+- **Language:** JavaScript
+- **Linter:** ESLint + Prettier
+- **Test framework:** Jest with jsdom environment
+- **Containerization:** Docker Compose
+
+**`stack.just`:**
+```makefile
+# JavaScript project linting and testing
+lint:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm js-lint
+
+test:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm js-test
+```
+
+**`compose.stack.yml` (created from `compose.stack.yml.dist`):**
+```yaml
+services:
+  js-lint:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:20-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+    command: ["sh", "-c", "npm install && npx eslint . --ext .js --format stylish"]
+
+  js-test:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:20-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+    command: ["sh", "-c", "npm install && npx jest --config jest.config.js"]
+```
+
+### Example 2: Python with Native Execution
+
+**Technology Stack:**
+- **Language:** Python 3.11
+- **Linter:** ruff + black
+- **Test framework:** pytest
+- **Containerization:** Native (virtualenv)
+
+**`stack.just`:**
+```makefile
+# Python project linting and testing
+lint:
+    @cd python-project && python -m ruff check . && python -m black --check .
+
+test:
+    @cd python-project && python -m pytest tests/
+```
+
+**Note:** No `compose.stack.yml` needed for native execution.
+
+<!--
+  AFTER CUSTOMIZATION:
+  1. Update HARNESS.md to reference this stack implementation
+  2. Verify that `just lint` and `just test` work correctly
+  3. Test the full workflow with `just check`
+-->
