@@ -2,6 +2,8 @@
 
 A stack-agnostic project template built for deterministic, AI-assisted software engineering. It pairs a spec-driven agent operational contract (`AGENTS.md`) with mechanical verification gates (`justfile` + `.githooks/`) and targeted human-in-the-loop checkpoints to keep LLM-generated code atomic, verifiable, and always deployable.
 
+![](image.png)
+
 ## Quick Start
 
 1. **Initialize Documentation & Implementation:**
@@ -154,7 +156,3 @@ Write `ARCHITECTURE.md` strictly as a **factual, non-opinionated topographic map
 
 - **DO document binary facts:** Where files live (`src/domain/`, `src/adapters/`), which imports are forbidden, exact domain entity names, silent invariants (e.g., integer cents for money, mandatory `TenantId`), and how dependencies are wired today.
 - **DO NOT document design philosophy or future plans:** No SOLID/DRY slogans, no *"we are migrating from X to Y"*, no *"keep functions under 20 lines"*, and no architectural rationales (*"because of Z"*). Style rules belong in `just lint`; structural improvements belong in dedicated refactoring specs.
-
-
-
-
