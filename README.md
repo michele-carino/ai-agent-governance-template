@@ -2,8 +2,6 @@
 
 A stack-agnostic project template built for deterministic, AI-assisted software engineering. It pairs a spec-driven agent operational contract (`AGENTS.md`) with mechanical verification gates (`justfile` + `.githooks/`) and targeted human-in-the-loop checkpoints to keep LLM-generated code atomic, verifiable, and always deployable.
 
-![](image.png)
-
 ## Quick Start
 
 1. **Initialize Documentation & Implementation:**
@@ -21,7 +19,7 @@ A stack-agnostic project template built for deterministic, AI-assisted software 
      - `STACK.md`: technology stack and tooling configuration
      - `stack.just`: implement `lint` and `test` commands for your stack
      - `.env`: set environment variables (UID, GID, etc.)
-     - `compose.stack.yml`: customize Docker services for your stack
+     - `compose.stack.yml`: define Docker services for your stack
 
 2. **Activate Verification Harness:**
    ```bash
