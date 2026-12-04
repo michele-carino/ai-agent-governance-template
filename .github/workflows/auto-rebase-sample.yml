@@ -1,0 +1,24 @@
+name: Auto-rebase sample onto main
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  rebase:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Rebase sample onto main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout sample
+          git rebase origin/main
+          git push --force-with-lease origin sample
