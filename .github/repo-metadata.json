@@ -7,7 +7,5 @@
     "spec-driven-development",
     "llm-engineering",
     "verification-harness",
-    "justfile",
-    "git-hooks"
   ]
 }
