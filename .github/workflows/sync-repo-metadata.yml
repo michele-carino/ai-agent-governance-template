@@ -1,0 +1,31 @@
+name: Sync Repository Metadata
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/repo-metadata.json'
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update description, homepage, and topics
+        env:
+          GH_TOKEN: ${{ secrets.REPO_METADATA_TOKEN }}
+        run: |
+          DESC=$(jq -r '.description' .github/repo-metadata.json)
+          HOMEPAGE=$(jq -r '.homepage // empty' .github/repo-metadata.json)
+
+          gh repo edit "${{ github.repository }}" \
+            --description "$DESC" \
+            --homepage "$HOMEPAGE"
+
+          jq -c '{names: .topics}' .github/repo-metadata.json | \
+            gh api -X PUT "repos/${{ github.repository }}/topics" --input -

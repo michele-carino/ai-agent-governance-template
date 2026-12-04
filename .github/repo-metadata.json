@@ -1,0 +1,13 @@
+{
+  "description": "Stack-agnostic template for spec-driven AI coding agents. Combines an operational contract (AGENTS.md), mechanical verification gates (justfile + Git hooks), and human-in-the-loop checkpoints.",
+  "homepage": "https://tuo-sito-o-docs.com",
+  "topics": [
+    "ai-agents",
+    "coding-agent",
+    "spec-driven-development",
+    "llm-engineering",
+    "verification-harness",
+    "justfile",
+    "git-hooks"
+  ]
+}
