@@ -1,0 +1,15 @@
+name: Block sample merge into main
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject if source branch is sample
+        if: github.head_ref == 'sample'
+        run: |
+          echo "Error: the 'sample' branch cannot be merged into 'main'."
+          exit 1
