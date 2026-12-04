@@ -1,6 +1,6 @@
 {
   "description": "Stack-agnostic template for spec-driven AI coding agents. Combines an operational contract (AGENTS.md), mechanical verification gates (justfile + Git hooks), and human-in-the-loop checkpoints.",
-  "homepage": "https://tuo-sito-o-docs.com",
+  "homepage": "https://github.com/michele-carino/mitch-ai-survival-recipe",
   "topics": [
     "ai-agents",
     "coding-agent",
