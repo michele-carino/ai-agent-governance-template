@@ -14,7 +14,7 @@
 
 ### Development Mode Directives
 
-- **Copy `.dist` files:** Before starting a draft implementation, create a copy of every `.dist` file present in the root directory and call it the same but without `.dist` extension.
+- **Copy `.dist` files:** Before starting a draft implementation, create a copy of every `.dist` file present in the root directory and call it the same but without `.dist` extension (if them, the non .dist version, do not exist already).
 - **Exclude from file count:** During draft implementation, even if stated differently elsewhere, never consider these newly created files in the count of changed files.
 - **Never commit:** Never commit these newly created files to version control.
 - **Clean up after draft:** At the end of the draft implementation, delete these newly created files.
