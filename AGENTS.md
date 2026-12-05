@@ -65,18 +65,9 @@ All specifications live under `specs/` (ignoring `specs/TEMPLATE.md`), with comp
    - **Intermediate slice (unchecked `[ ]` criteria remain):** Keep `specs/active.md` in place, stage only the declared target files plus `specs/active.md` by explicit path, verify with `git diff --cached --name-only`, commit, and proceed to the next slice.
    - **Final slice (all criteria `[x]`):** Update `Status` to `archived` in `specs/active.md`, create `specs/history/` if missing, move and stage the spec via `git mv specs/active.md specs/history/<TASK-ID>-<slug>.md` (using the sanitized `Task ID`), run `git status --short`, stage **only** the declared target files by explicit path (`git add <file1> <file2>` — never `git add .` or `git add -A`), verify with `git diff --cached --name-only`, and commit.
 
-## 4. Hard Boundaries (Non-Negotiable)
-- **Never bypass hooks:** Do NOT use `--no-verify` on `git commit` or `git push`.
-- **Never weaken the harness:** Do NOT modify harness configuration files (`justfile`, `stack.just`, `.githooks/*`, or linter/typechecker configurations) to make a failing check pass, unless explicitly instructed by the user.
-- **Never modify `specs/TEMPLATE.md`** unless explicitly instructed by the user.
-- **Never delete or weaken tests** to make broken implementation code pass.
-- **Domain naming:** Avoid generic names (`Manager`, `Helper`, `Utils`, `Processor`, `Data`) for public classes, modules, or functions. Use explicit domain terms.
-- **Scope discipline:** Modify only files directly required by `specs/active.md`, respecting the Scope Expansion Rules above.
-- **Out-of-scope request handling:** When declining a user request because it falls outside the current specification scope, offer to save it as an evolution suggestion: "This request is outside the current specification scope. Would you like me to save it as `evo/<kebab-case-description>.md` for future consideration?" If the user agrees, create the file in `evo/` with a brief English description.
-- **Harness evolution awareness:** When performing operations that could be implemented in the harness (common tasks similar to existing `just` commands like linting, testing, building, formatting), pause and:
-  1. Create a file in `evo/` with a normalized name (kebab-case, brief English description) documenting the suggestion
-  2. Notify the user: "This operation could be added to the harness. Created `evo/<suggestion-name>.md` for future evolution."
-  Do not implement ad-hoc solutions for problems the harness should solve.
+## 4. Hard Boundaries (Non‑Negotiable)
+
+See `GUARDRAILS.md` for the complete list of non‑negotiable rules.
 
 ## 5. Human‑Operator Communication
 When interacting with human operators, agents should follow the language‑following rules defined in `HUMANS.md`. Those rules cover language detection, conversation continuity, technical‑content boundaries, and translation constraints.
