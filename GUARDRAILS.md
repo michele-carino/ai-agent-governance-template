@@ -11,3 +11,4 @@
   1. Create a file in `evo/` with a normalized name (kebab-case, brief English description) documenting the suggestion
   2. Notify the user: "This operation could be added to the harness. Created `evo/<suggestion-name>.md` for future evolution."
   Do not implement ad-hoc solutions for problems the harness should solve.
+- **Evolution file standardization:** When creating new evolution files (`evo/*.md`), agents must use the standardized template `evo/TEMPLATE.md`. The file must include all template sections (Problem Statement, Current Behavior, Desired Behavior, Proposed Solution, Alternatives Considered, Acceptance Criteria, Implementation Notes, Impact, Priority).
