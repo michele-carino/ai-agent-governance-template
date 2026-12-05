@@ -64,3 +64,8 @@ All specifications live under `specs/` (ignoring `specs/TEMPLATE.md`), with comp
   1. Create a file in `evo/` with a normalized name (kebab-case, brief English description) documenting the suggestion
   2. Notify the user: "This operation could be added to the harness. Created `evo/<suggestion-name>.md` for future evolution."
   Do not implement ad-hoc solutions for problems the harness should solve.
+
+## 5. Human‑Operator Communication
+When interacting with human operators, agents should follow the language‑following rules defined in `HUMANS.md`. Those rules cover language detection, conversation continuity, technical‑content boundaries, and translation constraints.
+
+Operators may communicate in any language they prefer; agents must adapt while preserving English for all repository‑written content.

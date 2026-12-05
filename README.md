@@ -65,10 +65,12 @@ Rather than letting an agent drift across the codebase or silently wipe out work
 - **Spec Promotion Gate:** Raw requirements in `specs/draft.md` are refined in your language and promoted atomically to `specs/active.md` (in English) only after your explicit approval.
 - **Scope Overflow Checkpoint:** The agent can autonomously expand into at most **1 adjacent source file** per slice. If a change requires touching more files, it halts *before* modifying them and presents a full scope accounting for your authorization.
 - **Behavioral Gate Checkpoint:** If `just test` still fails after **2 targeted fix attempts**, the agent halts instead of auto-reverting, reports the failing tests and root cause concisely, and asks whether to revert (`git checkout`) and re-slice or let you intervene.
+- **Language Continuity:** Human operators may communicate with agents in any language they prefer; agents follow the language‑following rules defined in `HUMANS.md` to maintain conversation continuity while keeping technical content in English.
 
 ## Core Structure
 
 - **`AGENTS.md`** — Operational contract for AI coding agents (spec lifecycle state machine, minimal slicing, soft scope caps with escalation, and hard boundaries).
+- **`HUMANS.md`** — Guidelines for human‑operator communication (language‑following rules, detection heuristic, technical‑content boundaries).
 - **`HARNESS.md`** — Design principles of the verification harness (stack-agnostic architecture, separation of concerns).
 - **`STACK.md`** — Current stack implementation details (technology stack, specific rules, setup).
 - **`specs/`** — Specification lifecycle directory (`TEMPLATE.md`, `draft.md`, `active.md`, and archived specs in `history/<TASK-ID>-<slug>.md`).
