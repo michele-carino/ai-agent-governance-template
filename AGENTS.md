@@ -1,6 +1,19 @@
 # Agent Operational Contract
 
+## 0. Overrides
+
+**Temporary override file (`TEMP.md`):** If a file named `TEMP.md` exists in the project root, it serves as a temporary override mechanism for the agent's operational contract.
+
+- **Purpose:** Allows the user to temporarily modify or suspend specific rules from this contract (e.g., for debugging, experimentation, or urgent workarounds).
+- **Priority:** Rules defined in `TEMP.md` take precedence over any conflicting instructions elsewhere, including those in `AGENTS.md`. If a rule in `TEMP.md` contradicts a rule in `AGENTS.md`, the `TEMP.md` rule wins.
+- **Duration:** The override remains active until the end of the current agent session (or until the file is removed). The agent must read `TEMP.md` at the start of each session and apply its rules throughout.
+- **Action:** When `TEMP.md` exists:
+  1. Read `TEMP.md` carefully before proceeding with any other steps.
+  2. Treat its contents as mandatory instructions that override all other guidance.
+  3. Continue to follow `TEMP.md` rules until the session ends (or the file is deleted).
+
 ## 1. Deterministic Verification Harness
+
 This repository enforces code quality through a `justfile` contract and Git hooks.
 
 **System Requirements:** See `HARNESS.md` for harness design and `STACK.md` for current implementation details.
