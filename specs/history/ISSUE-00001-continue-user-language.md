@@ -2,7 +2,7 @@
 
 - **Task ID:** `ISSUE-00001`
 - **Slug:** `continue-user-language`
-- **Status:** `active`
+- **Status:** `archived`
 
 ## Goal
 Agents detect the user's conversation language and maintain it for all conversational turns, while keeping technical references (code, file paths, commands, produced documentation, mechanical files) in English. Everything that will be written in the repository will be in English.
@@ -14,12 +14,12 @@ Agents detect the user's conversation language and maintain it for all conversat
 - **Sandbox Considerations:** Language detection heuristic must work without external APIs
 
 ## Acceptance Criteria
-- [ ] Create `HUMANS.md` with language‑following rules and detection heuristic
-- [ ] Reference `HUMANS.md` in `AGENTS.md` with a paragraph for human operators
-- [ ] Agent detects non‑English language in user's first message
-- [ ] Agent responds in same language for all conversational turns
-- [ ] Technical content (code blocks, file paths, command outputs) remains in English
-- [ ] Specification lifecycle (`specs/active.md`) remains English‑only
+- [x] Create `HUMANS.md` with language‑following rules and detection heuristic
+- [x] Reference `HUMANS.md` in `AGENTS.md` with a paragraph for human operators
+- [x] Agent detects non‑English language in user's first message
+- [x] Agent responds in same language for all conversational turns
+- [x] Technical content (code blocks, file paths, command outputs) remains in English
+- [x] Specification lifecycle (`specs/active.md`) remains English‑only
 
 ## Out of Scope
 - Technical and specific terms must not be translated
