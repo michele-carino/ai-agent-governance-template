@@ -154,6 +154,7 @@ graph TD
   1. **Harness evolution:** When agents identify common operations that could be formalized as `just` commands (similar to existing `lint`/`test`), they create kebab-case `.md` files documenting the suggestion.
   2. **Out-of-scope requests:** When users make requests outside the current specification scope, agents offer to save them as `evo/` files for future consideration.
   Files in `evo/` are excluded from scope caps.
+- **`TEMP.md`** – Temporary override file that enables "development mode" for meta‑changes to AI‑governance files (`AGENTS.md`, `GUARDRAILS.md`, `HUMANS.md`). When present, its rules take precedence over all other instructions. A template `TEMP.md.dist` is provided with a ready‑to‑use development mode configuration and placeholders for other temporary directives.
 
 ## Authoring `ARCHITECTURE.md` (Crucial Rule)
 
