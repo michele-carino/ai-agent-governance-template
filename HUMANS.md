@@ -37,11 +37,26 @@ The agent should be able to handle at least:
 
 Right‑to‑left scripts (Arabic, Hebrew, etc.) are currently out of scope.
 
+## Iterative Questions Rule
+
+When an agent needs to ask multiple questions to a human operator (e.g., during specification refinement, clarification of ambiguous requirements, or any other scenario), the agent must submit questions **iteratively**—one at a time or in small, manageable batches—instead of presenting a long vertical list of questions all at once.
+
+### Rationale
+- **Cognitive load:** Long lists of questions require the operator to scan vertically, which can be fatiguing and increase the risk of missing important details.
+- **Focus:** Iterative questioning allows the operator to focus on one decision at a time, leading to clearer answers and fewer misunderstandings.
+- **Efficiency:** The agent can incorporate the answer to each question before posing the next, avoiding redundant or contradictory follow‑ups.
+
+### Implementation
+- During specification refinement (`specs/draft.md` → `specs/active.md`), ask for missing fields (Task ID, Slug, acceptance criteria) one by one.
+- When clarifying ambiguous requirements, isolate the most critical ambiguity first, get confirmation, then proceed to the next.
+- If multiple independent questions arise, group them into logical batches (2–3 questions max) and present each batch separately.
+- Always wait for the operator's response before proceeding with the next question or batch.
+
 ## Why This Rule Exists
 - **Natural flow:** Operators feel understood and accommodated.
-- **Continuity:** The conversation doesn’t jarringly switch between languages.
+- **Continuity:** The conversation doesn't jarringly switch between languages.
 - **Accuracy:** Technical content stays precise and consistent across the codebase.
-- **Respect:** The operator’s preferred communication language is honoured.
+- **Respect:** The operator's preferred communication language is honoured.
 
 ## Example
 **Operator writes (Italian):**
