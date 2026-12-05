@@ -69,7 +69,8 @@ Rather than letting an agent drift across the codebase or silently wipe out work
 
 ## Core Structure
 
-- **`AGENTS.md`** — Operational contract for AI coding agents (spec lifecycle state machine, minimal slicing, soft scope caps with escalation, and hard boundaries).
+- **`AGENTS.md`** — Operational contract for AI coding agents (spec lifecycle state machine, minimal slicing, soft scope caps with escalation). Hard boundaries are defined in `GUARDRAILS.md`.
+- **`GUARDRAILS.md`** — Non‑negotiable rules (hard boundaries) that agents must never bypass or weaken.
 - **`HUMANS.md`** — Guidelines for human‑operator communication (language‑following rules, detection heuristic, technical‑content boundaries).
 - **`HARNESS.md`** — Design principles of the verification harness (stack-agnostic architecture, separation of concerns).
 - **`STACK.md`** — Current stack implementation details (technology stack, specific rules, setup).
