@@ -21,7 +21,7 @@ All specifications live under `specs/` (ignoring `specs/TEMPLATE.md`); completed
 
 The quick path is an opt-in alternative for genuinely trivial requests, letting them bypass the draft → refine → execute ceremony. It must never conflict with the spec-driven process: consider it only when the request is reasonably not a long task that would be better defined with a specification. When in doubt, use the full flow.
 
-**Eligibility — ALL criteria must hold:**
+**Eligibility — ALL criteria must hold** (or the **Evolution file creation** exception below applies):
 
 - Exactly one file modified; no files created or deleted.
 - Total diff of at most 20 changed lines (additions + deletions + modifications).
@@ -30,10 +30,12 @@ The quick path is an opt-in alternative for genuinely trivial requests, letting 
 - No changes to excluded paths: `AGENTS.md`, `GUARDRAILS.md`, `.agents/**`, `specs/**`, `evo/**`, `justfile`, `stack.just*`, `.githooks/**`, linter/formatter configurations, CI workflows. Governance and harness changes always require the full flow.
 - The change is self-contained and reversible.
 
+**Evolution file creation exception:** creating a single new `evo/<kebab-case-description>.md` file (conforming to `evo/TEMPLATE.md` per `GUARDRAILS.md`) is explicitly admitted as a Quick Path case, exempt from the "no files created", "at most 20 changed lines", and `evo/**` path exclusions. Modifying or deleting existing `evo/**` files, as well as all other excluded paths, remains excluded from the Quick Path.
+
 **Procedure:**
 
 1. **Neutral state only:** consider the quick path only when neither `specs/draft.md` nor `specs/active.md` exists (rule 4 state). Rules 1–3 are unaffected; whenever the quick path does not apply, rule 4 stands unchanged.
-2. **Explicit confirmation:** state why the request qualifies under every criterion above and name the exact file to be modified. Proceed only on the operator's explicit confirmation; silence or ambiguity is not confirmation. An operator-initiated "use the quick path" request is still validated against the criteria before proceeding.
+2. **Explicit confirmation:** state why the request qualifies under every criterion above (or under the evolution file creation exception) and name the exact target file to be modified or created. Proceed only on the operator's explicit confirmation; silence or ambiguity is not confirmation. An operator-initiated "use the quick path" request is still validated against the criteria before proceeding.
 3. **Implement within confirmed scope:** the operator-confirmed file list replaces `specs/active.md` as the scope reference for `GUARDRAILS.md` scope-discipline purposes. The quick path never bypasses `GUARDRAILS.md`, the verification harness (`just lint` / `just test` / `just check` per §1), git hooks, or `.agents/rules/human-communication.md`.
 4. **Escalate on doubt:** if the request is implementative or onerous, or becomes non-trivial mid-execution (scope grows, behavior changes, any criterion breaks), stop immediately and fall back to the full spec flow by populating `specs/draft.md`.
 
