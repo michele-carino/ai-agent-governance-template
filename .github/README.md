@@ -12,6 +12,8 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
 
 ## Quick Start
 
+**Prefer guided setup?** Activate the **template-onboarding** skill (`.agents/skills/template-onboarding/SKILL.md`): it reads your project brief, asks iterative questions about your stack, and offers to perform each step below for you. Example prompt: *"I want to start a new project from this template — guide me through the setup."*
+
 1. **Initialize Documentation & Implementation:**
    - Copy template files (`.dist` extensions) to their target files. `cp -n` never overwrites an existing customized file, so re-running setup is safe:
      ```bash
