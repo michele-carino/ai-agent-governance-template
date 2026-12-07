@@ -2,7 +2,7 @@
 
 - **Task ID:** `DIRECTORY-REFACTOR-002`
 - **Slug:** `governance-directory-refactoring`
-- **Status:** `active`
+- **Status:** `archived`
 
 ## Goal
 
@@ -25,11 +25,11 @@ Refactor the agent governance layout for progressive disclosure — a slim `AGEN
 - [x] **Pre-migration gate:** a dated repository-wide inventory maps each affected source, output, and consumer to a disposition. Protected or inaccessible items are explicitly identified; none are silently reported as verified.
 - [x] **Discovery:** `AGENTS.md` is under 150 lines; its relative pointers resolve from another checkout; all skills have valid frontmatter; root-level stop conditions and override precedence still work without native skill discovery.
 - [x] **Template consistency:** all discovered `.dist` files and all `TEMPLATE.md` files have been reviewed, including comments and examples. Generating a working document or spec from the updated template introduces no obsolete operational reference.
-- [ ] **Clean-clone bootstrap:** following only the revised README, in order, produces the documented working paths. The harness can resolve `stack.just`; optional overrides remain inactive; native setup does not require Docker-specific configuration.
-- [ ] **Customized-checkout upgrade:** verify old-only, new-only, both-present, and neither-present cases. Use distinguishable local content to prove it survives migration and a second setup run. A collision stops before either copy changes.
-- [ ] **Development-mode cleanup:** start with at least one pre-existing customized root working file and one absent root working file. After the draft, the former is unchanged, the newly created temporary copy is gone, nested persistent documents remain, and no temporary copy is staged.
-- [ ] **Post-migration gate:** repeat the full repository scan against the actual final tree and inspect outputs created by bootstrap. Reconcile results against the initial map. No unexplained live use of an old path remains. Historical references and intentional upgrade instructions are listed separately with reasons.
-- [ ] **Verification evidence:** report `just lint`, `just test`, and `just check` results separately from bootstrap, collision, cleanup, and client-discovery evidence. A placeholder recipe or an unexecuted scenario does not count as a pass.
+- [x] **Clean-clone bootstrap:** following only the revised README, in order, produces the documented working paths. The harness can resolve `stack.just`; optional overrides remain inactive; native setup does not require Docker-specific configuration.
+- [x] **Customized-checkout upgrade:** verify old-only, new-only, both-present, and neither-present cases. Use distinguishable local content to prove it survives migration and a second setup run. A collision stops before either copy changes.
+- [x] **Development-mode cleanup:** start with at least one pre-existing customized root working file and one absent root working file. After the draft, the former is unchanged, the newly created temporary copy is gone, nested persistent documents remain, and no temporary copy is staged.
+- [x] **Post-migration gate:** repeat the full repository scan against the actual final tree and inspect outputs created by bootstrap. Reconcile results against the initial map. No unexplained live use of an old path remains. Historical references and intentional upgrade instructions are listed separately with reasons.
+- [x] **Verification evidence:** report `just lint`, `just test`, and `just check` results separately from bootstrap, collision, cleanup, and client-discovery evidence. A placeholder recipe or an unexecuted scenario does not count as a pass.
 
 ## Out of Scope
 
