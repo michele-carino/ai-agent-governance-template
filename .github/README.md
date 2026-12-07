@@ -16,6 +16,7 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
 
 1. **Initialize Documentation & Implementation:**
    - Copy template files (`.dist` extensions) to their target files. `cp -n` never overwrites an existing customized file, so re-running setup is safe:
+
      ```bash
      cp -n .agents/rules/architecture.md.dist .agents/rules/architecture.md    # Domain invariants template
      cp -n .agents/rules/stack.md.dist .agents/rules/stack.md                  # Technology stack template
@@ -24,6 +25,7 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
      # If using Docker:
      cp -n compose.stack.yml.dist compose.stack.yml                            # Docker services template
      ```
+
    - Edit each file with your project-specific details:
      - `.agents/rules/architecture.md`: domain invariants and structural rules
      - `.agents/rules/stack.md`: technology stack and tooling configuration
@@ -32,6 +34,7 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
      - `compose.stack.yml`: define Docker services for your stack
 
 2. **Activate Verification Harness:**
+
    ```bash
    just setup
    ```
@@ -48,6 +51,7 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
    - Keep both files factual and current — agents read them before every execution step
 
 5. **Verify Everything Works:**
+
    ```bash
    just --list          # See all available commands
    just check          # Run full verification pipeline (lint + test)
