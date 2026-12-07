@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - '.github/repo-metadata.json'
+      - '.github/workflows/sync-repo-metadata.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
