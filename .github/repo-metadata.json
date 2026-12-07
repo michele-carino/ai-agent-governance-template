@@ -1,5 +1,5 @@
 {
-  "description": "Stack-agnostic template for spec-driven AI coding agents. Combines an operational contract (AGENTS.md), mechanical verification gates (justfile + Git hooks), and human-in-the-loop checkpoints.",
+  "description": "Stack-agnostic governance framework for spec-driven AI coding agents. Combines an operational contract (AGENTS.md), mechanical verification gates (justfile + Git hooks), and human-in-the-loop checkpoints to ensure predictable, verifiable processes.",
   "homepage": "https://github.com/michele-carino/mitch-ai-survival-recipe",
   "topics": [
     "ai-agents",
@@ -7,5 +7,6 @@
     "spec-driven-development",
     "llm-engineering",
     "verification-harness",
+    "governance"
   ]
 }
