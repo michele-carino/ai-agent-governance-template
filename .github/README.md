@@ -77,7 +77,7 @@ Rather than letting an agent drift across the codebase or silently wipe out work
 - **`specs/`** — Specification lifecycle directory (`TEMPLATE.md`, `draft.md`, `active.md`, and archived specs in `history/<TASK-ID>-<slug>.md`).
 - **`.agents/ARCHITECTURE.md`** — Factual map of directory boundaries, forbidden imports, canonical domain terms, and hard invariants.
 - **`justfile`** — Public task runner contract (`setup`, `lint`, `test`, `check`) decoupled from the underlying tech stack via `import 'stack.just'`.
-- **`stack.just`** — Stack-specific implementation of the `lint` and `test` gates.
+- **`stack.just`** — Stack-specific implementation of the `lint` and `test` gates (git-ignored, created from `stack.just.dist` template).
 - **`.githooks/`** — Versioned `pre-commit` (`just lint`) and `pre-push` (`just test`) hooks that mechanically enforce quality gates.
 
 ### Docker Compose Configuration (Layered Architecture)
@@ -87,7 +87,7 @@ For Docker-based stacks, the configuration follows a layered approach:
 - **`compose.yml`** — Base services (stack-agnostic). Contains only generic services like `spec-lint` that apply to any stack.
 - **`compose.stack.yml.dist`** — Template for stack-specific services. Copy to `compose.stack.yml` and customize.
 - **`compose.stack.yml`** — Stack-specific services (git-ignored). Contains technology-specific services like `js-lint`, `js-test`, `python-test`, etc.
-- **`stack.just`** — References both files: `docker compose -f compose.yml -f compose.stack.yml run --rm <service>`
+- **`stack.just`** — Stack-specific implementation (git-ignored, created from `stack.just.dist` template). References both files: `docker compose -f compose.yml -f compose.stack.yml run --rm <service>`
 
 This separation keeps stack-agnostic configuration in version control while allowing stack-specific customization without polluting the base files.
 

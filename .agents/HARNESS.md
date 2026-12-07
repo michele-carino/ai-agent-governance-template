@@ -5,7 +5,7 @@ The verification harness separates concerns to remain stack-agnostic:
 
 - **Public contract:** `justfile` defines available commands (`setup`, `check`, `lint`, `test`) and imports `stack.just` via `import 'stack.just'`
 - **Stack implementation:** `stack.just` implements all recipes referenced in `justfile` that are not already defined there (primarily `lint` and `test`), plus any stack-specific recipes
-- **Template:** `stack.just.dist` provides stub implementations for required recipes; copy to `stack.just` and customize for your stack
+- **Template:** `stack.just.dist` provides stub implementations for required recipes; copy to `stack.just` (git-ignored) and customize for your stack
 
 ## Stack Agnostic Design
 - Multiple tech stacks can coexist (JavaScript, Python, Rust, etc.)
