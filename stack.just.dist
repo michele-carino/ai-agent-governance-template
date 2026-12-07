@@ -8,6 +8,10 @@
 # - `test` — Test suite execution
 #
 # Additional stack-specific recipes can be added as needed.
+#
+# Usage:
+# 1. Copy this file to `stack.just` (transient working file, removed by Development Mode cleanup)
+# 2. Implement the `lint` and `test` recipes for your technology stack
 
 # Static check and formatting
 lint:
