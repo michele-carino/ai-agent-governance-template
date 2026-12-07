@@ -7,6 +7,7 @@ default:
 # Activate git hooks
 setup:
     @test -f .env || (cp .env.dist .env && echo "Created .env from .env.dist")
+    @git config core.hooksPath .githooks && echo "✅ Git hooks activated (core.hooksPath=.githooks)" || echo "⚠️ Warning: git hooks not activated. Run 'git config core.hooksPath .githooks' manually."
     @echo "Verify Docker: $(shell docker compose version 2>/dev/null || echo 'Docker Compose not available')"
     @echo "Update UID/GID in .env if needed (current: $(shell id -u)/$(shell id -g))"
 

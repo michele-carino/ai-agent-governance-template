@@ -22,5 +22,5 @@ The verification harness separates concerns to remain stack-agnostic:
 ## Git hooks integration
 
 - `pre-commit`: runs `just lint` (fast static analysis).
-- `pre-push`: runs `just test` (full behavioral gate).
+- `pre-push`: runs `just check` (lint + test, full behavioral gate).
 - Hooks are versioned in `.githooks/` for deterministic execution.

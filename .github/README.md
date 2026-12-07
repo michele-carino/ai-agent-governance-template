@@ -35,6 +35,8 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
    just setup
    ```
 
+   `just setup` bootstraps `.env` and activates the versioned git hooks (`git config core.hooksPath .githooks`), so `pre-commit` runs `just lint` and `pre-push` runs `just check`.
+
 3. **Start Development Workflow:**
    - Write requirements in `specs/draft.md` (your natural language)
    - Refine with agent → promotes to `specs/active.md` (English, structured)
