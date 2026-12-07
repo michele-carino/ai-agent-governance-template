@@ -1,6 +1,6 @@
 ---
 name: template-onboarding
-description: Guides an operator through onboarding a freshly cloned mitch-ai-survival-recipe template into a working project. Use when the operator wants to start a new project from this template, configure its tech stack, or asks for guided setup or onboarding.
+description: Guides an operator through onboarding a freshly cloned ai-agent-governance-template repository into a working project. Use when the operator wants to start a new project from this template, configure its tech stack, or asks for guided setup or onboarding.
 ---
 
 # Template Onboarding Wizard

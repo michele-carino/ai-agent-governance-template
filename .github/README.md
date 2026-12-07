@@ -1,10 +1,10 @@
-# mitch-ai-survival-recipe — Spec-Driven AI Coding Agent Governance Framework
+# ai-agent-governance-template — Project Template with AI Agent Governance Files and Deterministic Harness
 
-A **stack-agnostic project template** for **deterministic, AI-assisted software engineering**. It combines a spec-driven agent operational contract (`AGENTS.md`) with mechanical verification gates (`justfile` + `.githooks/`) and targeted **human-in-the-loop checkpoints** to keep LLM-generated code atomic, verifiable, and always deployable.
+A **stack-agnostic project template** providing a set of **governance files** (`AGENTS.md`, `GUARDRAILS.md`, `.agents/`) to control AI coding agents working in the repository, paired with a **deterministic verification harness** (`justfile`, `stack.just`, `.githooks/`) and **human-in-the-loop checkpoints** to keep generated changes scoped, verifiable, and deployable.
 
-**Tool Positioning:** This is a **governance system** for AI coding agents, not an AI agent itself. It's designed for teams and critical projects where predictable, verifiable processes matter more than raw speed. If you need maximum control over LLM outputs or work with complex legacy systems, this tool provides the discipline. For solo developers on small projects preferring speed over control, commercial AI coding tools might be more appropriate.
+**Tool Positioning:** This is a **template of governance files and deterministic harness rules** for AI coding agents, not an AI agent itself. It is designed for teams and critical projects where predictable, verifiable processes matter more than raw speed. If you need explicit control over agent outputs or work with complex legacy systems, this template provides the structure. For solo developers on small projects preferring speed over control, commercial AI coding tools without extra governance may be more appropriate.
 
-<img width="1584" height="672" alt="Achitecture and spec-driven AI workflow - mitch-ai-survival-recipe" src="https://github.com/user-attachments/assets/b2a64291-fd41-4178-b99e-ddced122ea23" />
+<img width="1584" height="672" alt="Architecture and spec-driven AI workflow - ai-agent-governance-template" src="https://github.com/user-attachments/assets/b2a64291-fd41-4178-b99e-ddced122ea23" />
 
 ## Quick Start
 

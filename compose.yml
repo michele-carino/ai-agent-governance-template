@@ -1,4 +1,4 @@
-name: "${BASENAME:-mitch-ai-survival-recipe}"
+name: "${BASENAME:-ai-agent-governance-template}"
 
 services:
   spec-lint:
