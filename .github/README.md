@@ -80,6 +80,7 @@ The layout follows **progressive disclosure**: a slim root entrypoint plus on-de
 - **`.agents/skills/refine-spec/SKILL.md`** — Procedure to refine `specs/draft.md` and promote it to `specs/active.md`.
 - **`.agents/skills/execute-spec/SKILL.md`** — Procedure to execute `specs/active.md` through minimal, verified slices with scope discipline and explicit staging.
 - **`.agents/skills/verify-change/SKILL.md`** — Verification-harness design principles and the procedure for running the gates.
+- **`.agents/skills/template-onboarding/SKILL.md`** — Guided onboarding wizard: reads a project brief, asks iterative questions, and offers to perform the `.dist` setup steps, handing off to `refine-spec`.
 - **`.agents/rules/human-communication.md`** — Guidelines for human-operator communication (language-following rules, detection heuristic, technical-content boundaries, iterative questions).
 - **`.agents/rules/stack.md`** — Current stack implementation details (technology stack, specific rules, setup); created from `.agents/rules/stack.md.dist`.
 - **`.agents/rules/architecture.md`** — Factual map of directory boundaries, forbidden imports, canonical domain terms, and hard invariants; created from `.agents/rules/architecture.md.dist`.
@@ -114,6 +115,7 @@ graph TD
         RS[skills/refine-spec/SKILL.md<br/>Refine and Promote]
         ES[skills/execute-spec/SKILL.md<br/>Execute Slices]
         VC[skills/verify-change/SKILL.md<br/>Verification Gates]
+        TO[skills/template-onboarding/SKILL.md<br/>Onboarding Wizard]
     end
 
     subgraph "Rules - reference"
@@ -141,6 +143,7 @@ graph TD
     A --> HC
     A --> G
     ES --> VC
+    TO --> RS
     VC --> S
     VC --> J
     J --> SJ
@@ -155,7 +158,7 @@ graph TD
 ```
 
 - **AGENTS.md** defines the behavioral entrypoint (spec lifecycle gate, stop conditions, breadcrumbs)
-- **.agents/skills/** hold on-demand procedures: `refine-spec`, `execute-spec`, and `verify-change`
+- **.agents/skills/** hold on-demand procedures: `refine-spec`, `execute-spec`, `verify-change`, and `template-onboarding`
 - **.agents/rules/stack.md** documents the current implementation (technology stack, specific rules) — **you must create/maintain this file**
 - **.agents/rules/architecture.md** captures domain-specific invariants and structural rules — **you must create/maintain this file**
 - **justfile** is the public contract that imports `stack.just`
