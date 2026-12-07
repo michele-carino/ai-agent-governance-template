@@ -16,7 +16,7 @@ The current `just serve` command is tightly coupled to the JavaScript Game of Li
 ## Proposed Solution
 1. Add a default `serve` recipe in `justfile` that calls a stack-specific implementation (e.g., `@just serve-stack`)
 2. Update `stack.just` template (`stack.just.dist`) to include a commented-out `serve` recipe with documentation
-3. Document the pattern for stack-specific serve implementations in `STACK.md`
+3. Document the pattern for stack-specific serve implementations in `.agents/STACK.md`
 4. Update the existing JavaScript `serve` implementation to follow the new pattern
 
 ## Alternatives Considered
@@ -28,7 +28,7 @@ The current `just serve` command is tightly coupled to the JavaScript Game of Li
 - [ ] `just serve` works for all tech stacks that implement it
 - [ ] Each stack can override `serve` in its `stack.just` file
 - [ ] Backward compatibility: existing JavaScript `serve` command continues to work
-- [ ] Documentation updated in `STACK.md` and `just --list` shows `serve` as available command
+- [ ] Documentation updated in `.agents/STACK.md` and `just --list` shows `serve` as available command
 - [ ] Template `stack.just.dist` includes example `serve` implementation
 
 ## Implementation Notes

@@ -8,7 +8,7 @@ Update the Node.js version in `compose.yml` to a more recent version that satisf
 
 1. Change from `node:18-alpine` to `node:20-alpine` or `node:22-alpine`
 2. Verify that all dependencies are compatible with the new version
-3. Update `STACK.md` documentation to reflect the new Node.js version
+3. Update `.agents/STACK.md` documentation to reflect the new Node.js version
 
 ## Benefits
 - Eliminates engine compatibility warnings

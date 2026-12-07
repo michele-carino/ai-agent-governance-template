@@ -13,16 +13,16 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
 1. **Initialize Documentation & Implementation:**
    - Copy template files (`.dist` extensions) to their target files:
      ```bash
-     cp ARCHITECTURE.md.dist ARCHITECTURE.md      # Domain invariants template
-     cp STACK.md.dist STACK.md                    # Technology stack template
+     cp .agents/ARCHITECTURE.md.dist .agents/ARCHITECTURE.md      # Domain invariants template
+     cp .agents/STACK.md.dist .agents/STACK.md                    # Technology stack template
      cp stack.just.dist stack.just                # Just implementation template
      cp .env.dist .env                            # Environment variables template
      # If using Docker:
      cp compose.stack.yml.dist compose.stack.yml  # Docker services template
      ```
    - Edit each file with your project-specific details:
-     - `ARCHITECTURE.md`: domain invariants and structural rules
-     - `STACK.md`: technology stack and tooling configuration
+     - `.agents/ARCHITECTURE.md`: domain invariants and structural rules
+     - `.agents/STACK.md`: technology stack and tooling configuration
      - `stack.just`: implement `lint` and `test` commands for your stack
      - `.env`: set environment variables (UID, GID, etc.)
      - `compose.stack.yml`: define Docker services for your stack
@@ -39,8 +39,8 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
    - Commit & archive when all acceptance criteria are satisfied
 
 4. **Maintain Documentation:**
-   - Update `ARCHITECTURE.md` when adding new domain concepts or structural rules
-   - Update `STACK.md` when changing technologies or tooling
+   - Update `.agents/ARCHITECTURE.md` when adding new domain concepts or structural rules
+   - Update `.agents/STACK.md` when changing technologies or tooling
    - Keep both files factual and current — agents read them before every execution step
 
 5. **Verify Everything Works:**
@@ -65,17 +65,17 @@ Rather than letting an agent drift across the codebase or silently wipe out work
 - **Spec Promotion Gate:** Raw requirements in `specs/draft.md` are refined in your language and promoted atomically to `specs/active.md` (in English) only after your explicit approval.
 - **Scope Overflow Checkpoint:** The agent can autonomously expand into at most **1 adjacent source file** per slice. If a change requires touching more files, it halts *before* modifying them and presents a full scope accounting for your authorization.
 - **Behavioral Gate Checkpoint:** If `just test` still fails after **2 targeted fix attempts**, the agent halts instead of auto-reverting, reports the failing tests and root cause concisely, and asks whether to revert (`git checkout`) and re-slice or let you intervene.
-- **Language Continuity:** Human operators may communicate with agents in any language they prefer; agents follow the language‑following rules defined in `HUMANS.md` to maintain conversation continuity while keeping technical content in English.
+- **Language Continuity:** Human operators may communicate with agents in any language they prefer; agents follow the language‑following rules defined in `.agents/HUMANS.md` to maintain conversation continuity while keeping technical content in English.
 
 ## Core Structure
 
 - **`AGENTS.md`** — Operational contract for AI coding agents (spec lifecycle state machine, minimal slicing, soft scope caps with escalation). Hard boundaries are defined in `GUARDRAILS.md`.
 - **`GUARDRAILS.md`** — Non‑negotiable rules (hard boundaries) that agents must never bypass or weaken.
-- **`HUMANS.md`** — Guidelines for human‑operator communication (language‑following rules, detection heuristic, technical‑content boundaries).
-- **`HARNESS.md`** — Design principles of the verification harness (stack-agnostic architecture, separation of concerns).
-- **`STACK.md`** — Current stack implementation details (technology stack, specific rules, setup).
+- **`.agents/HUMANS.md`** — Guidelines for human‑operator communication (language‑following rules, detection heuristic, technical‑content boundaries).
+- **`.agents/HARNESS.md`** — Design principles of the verification harness (stack-agnostic architecture, separation of concerns).
+- **`.agents/STACK.md`** — Current stack implementation details (technology stack, specific rules, setup).
 - **`specs/`** — Specification lifecycle directory (`TEMPLATE.md`, `draft.md`, `active.md`, and archived specs in `history/<TASK-ID>-<slug>.md`).
-- **`ARCHITECTURE.md`** — Factual map of directory boundaries, forbidden imports, canonical domain terms, and hard invariants.
+- **`.agents/ARCHITECTURE.md`** — Factual map of directory boundaries, forbidden imports, canonical domain terms, and hard invariants.
 - **`justfile`** — Public task runner contract (`setup`, `lint`, `test`, `check`) decoupled from the underlying tech stack via `import 'stack.just'`.
 - **`stack.just`** — Stack-specific implementation of the `lint` and `test` gates.
 - **`.githooks/`** — Versioned `pre-commit` (`just lint`) and `pre-push` (`just test`) hooks that mechanically enforce quality gates.
@@ -99,9 +99,9 @@ This separation keeps stack-agnostic configuration in version control while allo
 graph TD
     subgraph "Core Documentation"
         A[AGENTS.md<br/>Behavioral Contract]
-        H[HARNESS.md<br/>Harness Design]
-        S[STACK.md<br/>Stack Documentation]
-        Ar[ARCHITECTURE.md<br/>Domain Invariants]
+        H[.agents/HARNESS.md<br/>Harness Design]
+        S[.agents/STACK.md<br/>Stack Documentation]
+        Ar[.agents/ARCHITECTURE.md<br/>Domain Invariants]
     end
     
     subgraph "Implementation Files"
@@ -111,8 +111,8 @@ graph TD
     end
     
     subgraph "Templates"
-        T1[STACK.md.dist<br/>Documentation Template]
-        T2[ARCHITECTURE.md.dist<br/>Architecture Template]
+        T1[.agents/STACK.md.dist<br/>Documentation Template]
+        T2[.agents/ARCHITECTURE.md.dist<br/>Architecture Template]
         T3[stack.just.dist<br/>Implementation Template]
         T4[compose.stack.yml.dist<br/>Services Template]
     end
@@ -142,9 +142,9 @@ graph TD
 ```
 
 - **AGENTS.md** defines the behavioral contract (spec lifecycle, scope rules, escalation)
-- **HARNESS.md** describes the harness design principles (stack-agnostic architecture)
-- **STACK.md** documents the current implementation (technology stack, specific rules) — **you must create/maintain this file**
-- **ARCHITECTURE.md** captures domain-specific invariants and structural rules — **you must create/maintain this file**
+- **.agents/HARNESS.md** describes the harness design principles (stack-agnostic architecture)
+- **.agents/STACK.md** documents the current implementation (technology stack, specific rules) — **you must create/maintain this file**
+- **.agents/ARCHITECTURE.md** captures domain-specific invariants and structural rules — **you must create/maintain this file**
 - **justfile** is the public contract that imports `stack.just`
 - **stack.just** implements all recipes referenced in `justfile` that are not already defined there (primarily `lint` and `test`), plus stack-specific recipes
 - **compose.yml** contains base Docker Compose services (stack-agnostic)
@@ -154,13 +154,13 @@ graph TD
   1. **Harness evolution:** When agents identify common operations that could be formalized as `just` commands (similar to existing `lint`/`test`), they create kebab-case `.md` files documenting the suggestion.
   2. **Out-of-scope requests:** When users make requests outside the current specification scope, agents offer to save them as `evo/` files for future consideration.
   Files in `evo/` are excluded from scope caps.
-- **`TEMP.md`** – Temporary override file that enables "development mode" for meta‑changes to AI‑governance files (`AGENTS.md`, `GUARDRAILS.md`, `HUMANS.md`). When present, its rules take precedence over all other instructions. A template `TEMP.md.dist` is provided with a ready‑to‑use development mode configuration and placeholders for other temporary directives.
+- **`.agents/TEMP.md`** – Temporary override file that enables "development mode" for meta‑changes to AI‑governance files (`AGENTS.md`, `GUARDRAILS.md`, `HUMANS.md`). When present, its rules take precedence over all other instructions. A template `.agents/TEMP.md.dist` is provided with a ready‑to‑use development mode configuration and placeholders for other temporary directives.
 
-## Authoring `ARCHITECTURE.md` (Crucial Rule)
+## Authoring `.agents/ARCHITECTURE.md` (Crucial Rule)
 
-`ARCHITECTURE.md` is read by the agent **before every refinement and execution step**. If you fill it with aspirational patterns, design philosophies, or "best practices," the agent will treat them as active instructions and attempt to refactor existing code during a behavioral increment — colliding with the scope cap and triggering escalation checkpoints.
+`.agents/ARCHITECTURE.md` is read by the agent **before every refinement and execution step**. If you fill it with aspirational patterns, design philosophies, or "best practices," the agent will treat them as active instructions and attempt to refactor existing code during a behavioral increment — colliding with the scope cap and triggering escalation checkpoints.
 
-Write `ARCHITECTURE.md` strictly as a **factual, non-opinionated topographic map**:
+Write `.agents/ARCHITECTURE.md` strictly as a **factual, non-opinionated topographic map**:
 
 - **DO document binary facts:** Where files live (`src/domain/`, `src/adapters/`), which imports are forbidden, exact domain entity names, silent invariants (e.g., integer cents for money, mandatory `TenantId`), and how dependencies are wired today.
 - **DO NOT document design philosophy or future plans:** No SOLID/DRY slogans, no *"we are migrating from X to Y"*, no *"keep functions under 20 lines"*, and no architectural rationales (*"because of Z"*). Style rules belong in `just lint`; structural improvements belong in dedicated refactoring specs.

@@ -46,7 +46,7 @@ Differentiate between template repositories and specific projects:
 - [ ] Clear distinction between template and project repository practices
 - [ ] Project-specific `.env` files can be committed when appropriate
 - [ ] `.env.local` pattern established for personal overrides
-- [ ] Documentation updated in `README.md` or `STACK.md`
+- [ ] Documentation updated in `README.md` or `.agents/STACK.md`
 - [ ] Backward compatibility: template repositories continue to work as before
 
 ## Implementation Notes
@@ -56,7 +56,7 @@ Differentiate between template repositories and specific projects:
 - Documentation should explain when to use which approach
 
 ## Impact
-- **Files affected:** `.gitignore`, `README.md`, `STACK.md`, `justfile` (setup command)
+- **Files affected:** `.gitignore`, `README.md`, `.agents/STACK.md`, `justfile` (setup command)
 - **Dependencies:** None
 - **Backward compatibility:** Yes - template repositories unchanged, projects can adopt new pattern
 

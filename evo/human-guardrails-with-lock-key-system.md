@@ -39,8 +39,8 @@ Currently, there are no mechanisms to protect human operators from excessive AI 
 4. **Implementation Architecture**:
    - Add guardrail state tracking to agent session management
    - Integrate with `AGENTS.md` workflow (pre-flight checks include guardrail status)
-   - Extend `HUMANS.md` with guardrail policies and detection rules
-   - Create `.ai/guardrails.json` configuration (time limits, detection parameters)
+   - Extend `.agents/HUMANS.md` with guardrail policies and detection rules
+   - Create `.agents/guardrails.json` configuration (time limits, detection parameters)
    - Cryptographic functions using standard libraries (Node.js crypto, Python hashlib, etc.)
 
 5. **Example Workflow**:
@@ -65,12 +65,12 @@ Currently, there are no mechanisms to protect human operators from excessive AI 
 
 ## Acceptance Criteria
 - [ ] Agent tracks session duration and interaction patterns
-- [ ] Configurable time limits in `.ai/guardrails.json` (default: 2hr warning, 3hr block)
+- [ ] Configurable time limits in `.agents/guardrails.json` (default: 2hr warning, 3hr block)
 - [ ] Cryptographic lock generation using HMAC with agent-only secret
 - [ ] Lock challenge presentation when guardrails triggered
 - [ ] Validation mechanism that only agent can perform
 - [ ] Integration with `AGENTS.md` workflow (guardrail check before execution steps)
-- [ ] Documentation in `HUMANS.md` explaining guardrail behavior to operators
+- [ ] Documentation in `.agents/HUMANS.md` explaining guardrail behavior to operators
 - [ ] Backward compatibility: existing workflows work unchanged until limits reached
 
 ## Implementation Notes
@@ -83,7 +83,7 @@ Currently, there are no mechanisms to protect human operators from excessive AI 
 - **Fallback**: If crypto unavailable, fallback to simpler time-based lock
 
 ## Impact
-- **Files affected:** `AGENTS.md`, `HUMANS.md`, new `.ai/guardrails.json`, agent implementation code
+- **Files affected:** `AGENTS.md`, `.agents/HUMANS.md`, new `.agents/guardrails.json`, agent implementation code
 - **Dependencies:** Cryptographic library (already available in most stacks)
 - **Backward compatibility:** Partial - new behavior activates only when limits exceeded
 
