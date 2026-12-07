@@ -4,7 +4,7 @@
 # the base services defined in `compose.yml`.
 #
 # Usage:
-# 1. Copy this file to `compose.stack.yml` (git-ignored)
+# 1. Copy this file to `compose.stack.yml` (transient working file, removed by Development Mode cleanup)
 # 2. Customize the services for your technology stack
 # 3. The verification harness will automatically merge this file with `compose.yml`
 #    using `docker compose -f compose.yml -f compose.stack.yml`

@@ -9,7 +9,7 @@ The verification harness separates concerns to remain stack-agnostic:
 
 - **Public contract:** `justfile` defines available commands (`setup`, `check`, `lint`, `test`, `spec-lint`) and imports `stack.just` via `import 'stack.just'`.
 - **Stack implementation:** `stack.just` implements the recipes referenced in `justfile` that are not already defined there (primarily `lint` and `test`), plus any stack-specific recipes.
-- **Template:** `stack.just.dist` provides stub implementations; copy to `stack.just` (git-ignored) and customize for your stack.
+- **Template:** `stack.just.dist` provides stub implementations; copy to `stack.just` (transient working file, removed by Development Mode cleanup) and customize for your stack.
 
 ## Procedure
 
