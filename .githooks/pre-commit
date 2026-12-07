@@ -2,9 +2,3 @@
 set -eu
 
 exec just lint
-
-staged_specs=$(git diff --cached --name-only --diff-filter=ACM -- 'specs/*.md' 'specs/**/*.md' ':!specs/TEMPLATE.md')
-
-if [ -n "$staged_specs" ]; then
-    just spec-lint $staged_specs
-fi
