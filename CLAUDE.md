@@ -1,1 +1,1 @@
-[@AGENTS.md](file:///home/michele/Projects/mitch-ai-survival-recipe/AGENTS.md)
+@AGENTS.md

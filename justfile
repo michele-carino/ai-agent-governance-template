@@ -18,7 +18,7 @@ spec-lint *files:
     if [ -z "$targets" ]; then
         targets="specs/**/*.md"
     fi
-    docker compose run --rm spec-lint --fix $targets
+    docker compose run --rm spec-lint $targets
     echo "✅ Spec files linted"
 
 # Complete pipeline

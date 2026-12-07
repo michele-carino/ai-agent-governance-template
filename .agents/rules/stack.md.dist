@@ -1,7 +1,7 @@
 # Stack Implementation Template
 
 <!--
-  COPY THIS FILE TO STACK.md AND CUSTOMIZE FOR YOUR TECH STACK
+  COPY THIS FILE TO stack.md AND CUSTOMIZE FOR YOUR TECH STACK
   This template documents a stack implementation for the verification harness.
   Replace all placeholder content with your specific technology details.
 -->
@@ -229,7 +229,7 @@ test:
 
 <!--
   AFTER CUSTOMIZATION:
-  1. Update HARNESS.md to reference this stack implementation
+  1. Update .agents/skills/verify-change/SKILL.md to reference this stack implementation
   2. Verify that `just lint` and `just test` work correctly
   3. Test the full workflow with `just check`
 -->

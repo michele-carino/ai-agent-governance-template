@@ -13,18 +13,18 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
 ## Quick Start
 
 1. **Initialize Documentation & Implementation:**
-   - Copy template files (`.dist` extensions) to their target files:
+   - Copy template files (`.dist` extensions) to their target files. `cp -n` never overwrites an existing customized file, so re-running setup is safe:
      ```bash
-     cp .agents/ARCHITECTURE.md.dist .agents/ARCHITECTURE.md      # Domain invariants template
-     cp .agents/STACK.md.dist .agents/STACK.md                    # Technology stack template
-     cp stack.just.dist stack.just                # Just implementation template
-     cp .env.dist .env                            # Environment variables template
+     cp -n .agents/rules/architecture.md.dist .agents/rules/architecture.md    # Domain invariants template
+     cp -n .agents/rules/stack.md.dist .agents/rules/stack.md                  # Technology stack template
+     cp -n stack.just.dist stack.just                                          # Just implementation template
+     cp -n .env.dist .env                                                      # Environment variables template
      # If using Docker:
-     cp compose.stack.yml.dist compose.stack.yml  # Docker services template
+     cp -n compose.stack.yml.dist compose.stack.yml                            # Docker services template
      ```
    - Edit each file with your project-specific details:
-     - `.agents/ARCHITECTURE.md`: domain invariants and structural rules
-     - `.agents/STACK.md`: technology stack and tooling configuration
+     - `.agents/rules/architecture.md`: domain invariants and structural rules
+     - `.agents/rules/stack.md`: technology stack and tooling configuration
      - `stack.just`: implement `lint` and `test` commands for your stack
      - `.env`: set environment variables (UID, GID, etc.)
      - `compose.stack.yml`: define Docker services for your stack
@@ -41,8 +41,8 @@ A **stack-agnostic project template** for **deterministic, AI-assisted software 
    - Commit & archive when all acceptance criteria are satisfied
 
 4. **Maintain Documentation:**
-   - Update `.agents/ARCHITECTURE.md` when adding new domain concepts or structural rules
-   - Update `.agents/STACK.md` when changing technologies or tooling
+   - Update `.agents/rules/architecture.md` when adding new domain concepts or structural rules
+   - Update `.agents/rules/stack.md` when changing technologies or tooling
    - Keep both files factual and current — agents read them before every execution step
 
 5. **Verify Everything Works:**
@@ -67,18 +67,22 @@ Rather than letting an agent drift across the codebase or silently wipe out work
 - **Spec Promotion Gate:** Raw requirements in `specs/draft.md` are refined in your language and promoted atomically to `specs/active.md` (in English) only after your explicit approval.
 - **Scope Overflow Checkpoint:** The agent can autonomously expand into at most **1 adjacent source file** per slice. If a change requires touching more files, it halts *before* modifying them and presents a full scope accounting for your authorization.
 - **Behavioral Gate Checkpoint:** If `just test` still fails after **2 targeted fix attempts**, the agent halts instead of auto-reverting, reports the failing tests and root cause concisely, and asks whether to revert (`git checkout`) and re-slice or let you intervene.
-- **Language Continuity:** Human operators may communicate with agents in any language they prefer; agents follow the language‑following rules defined in `.agents/HUMANS.md` to maintain conversation continuity while keeping technical content in English.
+- **Language Continuity:** Human operators may communicate with agents in any language they prefer; agents follow the language-following rules defined in `.agents/rules/human-communication.md` to maintain conversation continuity while keeping technical content in English.
 
 ## Core Structure
 
-- **`AGENTS.md`** — Operational contract for AI coding agents (spec lifecycle state machine, minimal slicing, soft scope caps with escalation). Hard boundaries are defined in `GUARDRAILS.md`.
-- **`GUARDRAILS.md`** — Non‑negotiable rules (hard boundaries) that agents must never bypass or weaken.
-- **`.agents/HUMANS.md`** — Guidelines for human‑operator communication (language‑following rules, detection heuristic, technical‑content boundaries).
-- **`.agents/HARNESS.md`** — Design principles of the verification harness (stack-agnostic architecture, separation of concerns).
-- **`.agents/STACK.md`** — Current stack implementation details (technology stack, specific rules, setup).
+The layout follows **progressive disclosure**: a slim root entrypoint plus on-demand skills and reference rules, so agents load heavy procedural detail only when needed.
+
+- **`AGENTS.md`** — Slim operational entrypoint: the specification lifecycle gate, stop conditions, public `just` commands, and breadcrumbs into `.agents/`. Detailed procedures live in skills, not here.
+- **`GUARDRAILS.md`** — Non-negotiable rules (hard boundaries) that agents must never bypass or weaken.
+- **`.agents/skills/refine-spec/SKILL.md`** — Procedure to refine `specs/draft.md` and promote it to `specs/active.md`.
+- **`.agents/skills/execute-spec/SKILL.md`** — Procedure to execute `specs/active.md` through minimal, verified slices with scope discipline and explicit staging.
+- **`.agents/skills/verify-change/SKILL.md`** — Verification-harness design principles and the procedure for running the gates.
+- **`.agents/rules/human-communication.md`** — Guidelines for human-operator communication (language-following rules, detection heuristic, technical-content boundaries, iterative questions).
+- **`.agents/rules/stack.md`** — Current stack implementation details (technology stack, specific rules, setup); created from `.agents/rules/stack.md.dist`.
+- **`.agents/rules/architecture.md`** — Factual map of directory boundaries, forbidden imports, canonical domain terms, and hard invariants; created from `.agents/rules/architecture.md.dist`.
 - **`specs/`** — Specification lifecycle directory (`TEMPLATE.md`, `draft.md`, `active.md`, and archived specs in `history/<TASK-ID>-<slug>.md`).
-- **`.agents/ARCHITECTURE.md`** — Factual map of directory boundaries, forbidden imports, canonical domain terms, and hard invariants.
-- **`justfile`** — Public task runner contract (`setup`, `lint`, `test`, `check`) decoupled from the underlying tech stack via `import 'stack.just'`.
+- **`justfile`** — Public task runner contract (`setup`, `lint`, `test`, `check`, `spec-lint`) decoupled from the underlying tech stack via `import 'stack.just'`.
 - **`stack.just`** — Stack-specific implementation of the `lint` and `test` gates (git-ignored, created from `stack.just.dist` template).
 - **`.githooks/`** — Versioned `pre-commit` (`just lint`) and `pre-push` (`just test`) hooks that mechanically enforce quality gates.
 
@@ -99,54 +103,59 @@ This separation keeps stack-agnostic configuration in version control while allo
 
 ```mermaid
 graph TD
-    subgraph "Core Documentation"
-        A[AGENTS.md<br/>Behavioral Contract]
-        H[.agents/HARNESS.md<br/>Harness Design]
-        S[.agents/STACK.md<br/>Stack Documentation]
-        Ar[.agents/ARCHITECTURE.md<br/>Domain Invariants]
+    subgraph "Root Entrypoint"
+        A[AGENTS.md<br/>Slim Contract + Breadcrumbs]
+        G[GUARDRAILS.md<br/>Hard Boundaries]
     end
-    
+
+    subgraph "Skills - loaded on demand"
+        RS[skills/refine-spec/SKILL.md<br/>Refine and Promote]
+        ES[skills/execute-spec/SKILL.md<br/>Execute Slices]
+        VC[skills/verify-change/SKILL.md<br/>Verification Gates]
+    end
+
+    subgraph "Rules - reference"
+        HC[rules/human-communication.md]
+        S[rules/stack.md<br/>Stack Documentation]
+        Ar[rules/architecture.md<br/>Domain Invariants]
+    end
+
     subgraph "Implementation Files"
         J[justfile<br/>Public Contract]
         SJ[stack.just<br/>Stack Implementation]
         C[compose.yml<br/>Base Services]
     end
-    
+
     subgraph "Templates"
-        T1[.agents/STACK.md.dist<br/>Documentation Template]
-        T2[.agents/ARCHITECTURE.md.dist<br/>Architecture Template]
-        T3[stack.just.dist<br/>Implementation Template]
-        T4[compose.stack.yml.dist<br/>Services Template]
+        T1[rules/stack.md.dist]
+        T2[rules/architecture.md.dist]
+        T3[stack.just.dist]
+        T4[compose.stack.yml.dist]
     end
-    
-    A --> H
-    H --> S
-    H --> Ar
+
+    A --> RS
+    A --> ES
+    A --> VC
+    A --> HC
+    A --> G
+    ES --> VC
+    VC --> S
+    VC --> J
     J --> SJ
-    H --> J
     S --> SJ
     S --> C
     C --> SJ
-    
-    T1 -.->|copy & customize| S
-    T2 -.->|copy & customize| Ar
-    T3 -.->|copy & customize| SJ
-    T4 -.->|copy & customize| compose.stack.yml
-    
-    style T1 stroke-dasharray: 5,5
-    style T2 stroke-dasharray: 5,5
-    style T3 stroke-dasharray: 5,5
-    style T4 stroke-dasharray: 5,5
-    style S fill:#e1f5e1
-    style Ar fill:#e1f5e1
-    style SJ fill:#e1f5e1
-    style C fill:#e1f5e1
+
+    T1 -.->|copy and customize| S
+    T2 -.->|copy and customize| Ar
+    T3 -.->|copy and customize| SJ
+    T4 -.->|copy and customize| compose.stack.yml
 ```
 
-- **AGENTS.md** defines the behavioral contract (spec lifecycle, scope rules, escalation)
-- **.agents/HARNESS.md** describes the harness design principles (stack-agnostic architecture)
-- **.agents/STACK.md** documents the current implementation (technology stack, specific rules) — **you must create/maintain this file**
-- **.agents/ARCHITECTURE.md** captures domain-specific invariants and structural rules — **you must create/maintain this file**
+- **AGENTS.md** defines the behavioral entrypoint (spec lifecycle gate, stop conditions, breadcrumbs)
+- **.agents/skills/** hold on-demand procedures: `refine-spec`, `execute-spec`, and `verify-change`
+- **.agents/rules/stack.md** documents the current implementation (technology stack, specific rules) — **you must create/maintain this file**
+- **.agents/rules/architecture.md** captures domain-specific invariants and structural rules — **you must create/maintain this file**
 - **justfile** is the public contract that imports `stack.just`
 - **stack.just** implements all recipes referenced in `justfile` that are not already defined there (primarily `lint` and `test`), plus stack-specific recipes
 - **compose.yml** contains base Docker Compose services (stack-agnostic)
@@ -156,13 +165,13 @@ graph TD
   1. **Harness evolution:** When agents identify common operations that could be formalized as `just` commands (similar to existing `lint`/`test`), they create kebab-case `.md` files documenting the suggestion.
   2. **Out-of-scope requests:** When users make requests outside the current specification scope, agents offer to save them as `evo/` files for future consideration.
   Files in `evo/` are excluded from scope caps.
-- **`.agents/TEMP.md`** – Temporary override file that enables "development mode" for meta‑changes to AI‑governance files (`AGENTS.md`, `GUARDRAILS.md`, `HUMANS.md`). When present, its rules take precedence over all other instructions. A template `.agents/TEMP.md.dist` is provided with a ready‑to‑use development mode configuration and placeholders for other temporary directives.
+- **`.agents/TEMP.md`** – Temporary override file that enables "development mode" for meta-changes to AI-governance files (`AGENTS.md`, `GUARDRAILS.md`, `.agents/rules/human-communication.md`). When present, its rules take precedence over all other instructions. A template `.agents/TEMP.md.dist` is provided with a ready-to-use development mode configuration and placeholders for other temporary directives.
 
-## Authoring `.agents/ARCHITECTURE.md` (Crucial Rule)
+## Authoring `.agents/rules/architecture.md` (Crucial Rule)
 
-`.agents/ARCHITECTURE.md` is read by the agent **before every refinement and execution step**. If you fill it with aspirational patterns, design philosophies, or "best practices," the agent will treat them as active instructions and attempt to refactor existing code during a behavioral increment — colliding with the scope cap and triggering escalation checkpoints.
+`.agents/rules/architecture.md` is read by the agent **before every refinement and execution step**. If you fill it with aspirational patterns, design philosophies, or "best practices," the agent will treat them as active instructions and attempt to refactor existing code during a behavioral increment — colliding with the scope cap and triggering escalation checkpoints.
 
-Write `.agents/ARCHITECTURE.md` strictly as a **factual, non-opinionated topographic map**:
+Write `.agents/rules/architecture.md` strictly as a **factual, non-opinionated topographic map**:
 
 - **DO document binary facts:** Where files live (`src/domain/`, `src/adapters/`), which imports are forbidden, exact domain entity names, silent invariants (e.g., integer cents for money, mandatory `TenantId`), and how dependencies are wired today.
 - **DO NOT document design philosophy or future plans:** No SOLID/DRY slogans, no *"we are migrating from X to Y"*, no *"keep functions under 20 lines"*, and no architectural rationales (*"because of Z"*). Style rules belong in `just lint`; structural improvements belong in dedicated refactoring specs.

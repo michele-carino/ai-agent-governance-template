@@ -69,4 +69,4 @@ Notice that the conversational text is in Italian, while the file path (`src/dom
 
 ---
 
-**Reference:** This rule is implemented in `AGENTS.md` § 5 (Human‑Operator Communication).
+**Reference:** This rule is implemented in the Human-Operator Communication section of `AGENTS.md`.

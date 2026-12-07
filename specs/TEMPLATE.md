@@ -9,7 +9,7 @@
 
 ## Context & Constraints
 - **Affected Modules:** `<module/path>`
-- **Architectural Constraints:** <Relevant rules from .agents/ARCHITECTURE.md, interfaces, or backward-compatibility requirements.>
+- **Architectural Constraints:** <Relevant rules from .agents/rules/architecture.md, interfaces, or backward-compatibility requirements.>
 - **System Dependencies:** <Docker, Node.js version, etc.>
 - **Sandbox Considerations:** <Any sandbox-specific constraints>
 
