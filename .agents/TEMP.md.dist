@@ -19,6 +19,7 @@
 - **Never commit:** Never commit these newly created files to version control.
 - **Clean up after draft:** At the end of the draft implementation, delete these newly created files. Files to delete if created: `stack.just`, `compose.stack.yml`, `.env`.
 - **Delete evo files:** When asked to implement an evolution (evo), also delete the original evo file in the `evo/` directory.
+- **Rescan codebase twice:** Only in Development Mode, after completing edits to the main governance repo, rescan the entire codebase at least twice in search of stale references (old paths, old behavior descriptions, old file names, outdated cross-references); normal (non-governance) work is unaffected. Also verify that no files the user is expected to redefine (e.g., `stack.just`, `compose.stack.yml`, `.env`) are listed in `.gitignore` — never add them, as that pollutes the template repo; the cleanup mechanism ("files to delete if created" + "never commit") is the designed protection.
 
 ---
 
