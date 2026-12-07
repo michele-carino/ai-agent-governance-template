@@ -1,16 +1,16 @@
 # Temporary Override File (TEMP.md)
 
-**Purpose:** This file serves as a temporary override mechanism for the agent operational contract defined in `AGENTS.md`. When present, its rules take precedence over any conflicting instructions elsewhere, including those in `AGENTS.md`, `GUARDRAILS.md`, and `HUMANS.md`.
+**Purpose:** This file serves as a temporary override mechanism for the agent operational contract defined in `AGENTS.md`. When present, its rules take precedence over any conflicting instructions elsewhere, including those in `AGENTS.md`, `GUARDRAILS.md`, and `.agents/HUMANS.md`.
 
 **Duration:** The override remains active until the end of the current agent session (or until this file is removed). Agents must read `TEMP.md` at the start of each session and apply its rules throughout.
 
-**Usage:** Place this file in the project root to temporarily modify or suspend specific rules for debugging, experimentation, or urgent workarounds. For permanent changes, update the appropriate governance files (`AGENTS.md`, `GUARDRAILS.md`, `HUMANS.md`) instead.
+**Usage:** Place this file in the project root to temporarily modify or suspend specific rules for debugging, experimentation, or urgent workarounds. For permanent changes, update the appropriate governance files (`AGENTS.md`, `GUARDRAILS.md`, `.agents/HUMANS.md`) instead.
 
 ---
 
 ## Development Mode
 
-`TEMP.md` enables a "development mode" specifically designed for meta‑changes to AI‑governance files (`AGENTS.md`, `GUARDRAILS.md`, `HUMANS.md`). This simplifies the process of drafting and testing changes to the agent operational contract itself.
+`TEMP.md` enables a "development mode" specifically designed for meta‑changes to AI‑governance files (`AGENTS.md`, `GUARDRAILS.md`, `.agents/HUMANS.md`). This simplifies the process of drafting and testing changes to the agent operational contract itself.
 
 ### Development Mode Directives
 
@@ -50,7 +50,7 @@ Add other temporary directives below this line as needed. Use clear headings and
 
 1. **Short‑term use only:** `TEMP.md` is intended for short‑term, session‑local overrides. Do not leave it in place for extended periods.
 2. **Remove when done:** Delete `TEMP.md` (or rename/archive it) once the temporary need has passed.
-3. **Document permanent changes:** If a temporary directive proves valuable, incorporate it permanently into the appropriate governance file (`AGENTS.md`, `GUARDRAILS.md`, or `HUMANS.md`) through the standard spec‑driven workflow.
+3. **Document permanent changes:** If a temporary directive proves valuable, incorporate it permanently into the appropriate governance file (`AGENTS.md`, `GUARDRAILS.md`, or `.agents/HUMANS.md`) through the standard spec‑driven workflow.
 4. **Template usage:** This file (`TEMP.md.dist`) is a template. Copy it to `TEMP.md` and customize as needed. The original template should remain unchanged in version control.
 5. **Precedence:** Rules in `TEMP.md` override all other instructions when present. Agents must check for `TEMP.md` at the start of each session.
 

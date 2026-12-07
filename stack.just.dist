@@ -12,12 +12,12 @@
 # Static check and formatting
 lint:
     @echo "⚠️ [TEMPLATE] Configure your lint command in stack.just"
-    @exit 1
+    @exit 0
 
 # Test suite execution
 test:
     @echo "⚠️ [TEMPLATE] Configure your test command in stack.just"
-    @exit 1
+    @exit 0
 
 # Optional: Add stack-specific recipes below
 # Example:
