@@ -27,7 +27,7 @@ The quick path is an opt-in alternative for genuinely trivial requests, letting 
 - Total diff of at most 20 changed lines (additions + deletions + modifications).
 - No new dependencies; no lockfile or configuration-schema changes.
 - No architectural, interface, or behavioral change beyond the trivial correction itself (e.g., typo fix, one-line bug fix, small documentation or config tweak).
-- No changes to excluded paths: `AGENTS.md`, `GUARDRAILS.md`, `.agents/**`, `specs/**`, `evo/**`, `justfile`, `stack.just*`, `.githooks/**`, linter/formatter configurations, CI workflows. Governance and harness changes always require the full flow.
+- No changes to excluded paths: `AGENTS.md`, `GUARDRAILS.md`, `.agents/**`, `specs/**`, `evo/**`, `justfile`, `stack.just*`, `.githooks/**`, linter/formatter configurations. Governance and harness changes always require the full flow.
 - The change is self-contained and reversible.
 
 **Evolution file creation exception:** creating a single new `evo/<kebab-case-description>.md` file (conforming to `evo/TEMPLATE.md` per `GUARDRAILS.md`) is explicitly admitted as a Quick Path case, exempt from the "no files created", "at most 20 changed lines", and `evo/**` path exclusions. Modifying or deleting existing `evo/**` files, as well as all other excluded paths, remains excluded from the Quick Path.
