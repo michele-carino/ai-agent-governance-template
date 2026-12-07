@@ -15,13 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      metadata: write
     steps:
       - uses: actions/checkout@v4
 
       - name: Update description, homepage, and topics
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.REPO_ADMIN_TOKEN }}
         run: |
           DESC=$(jq -r '.description' .github/repo-metadata.json)
           HOMEPAGE=$(jq -r '.homepage // empty' .github/repo-metadata.json)
