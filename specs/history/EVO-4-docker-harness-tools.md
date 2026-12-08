@@ -2,7 +2,7 @@
 
 - **Task ID:** `EVO-4`
 - **Slug:** `docker-harness-tools`
-- **Status:** `active`
+- **Status:** `archived`
 
 ## Goal
 Extend the Docker-based verification and management harness (`compose.yml`, `compose.stack.yml`, `justfile`, `stack.just`, and their `.dist` templates) with repeatable commands for formatting, ESLint auto-fix, HTML/CSS linting, Jest coverage, cached dependency management with security auditing, repository-wide markdown linting, and environment cleanup.
@@ -14,13 +14,13 @@ Extend the Docker-based verification and management harness (`compose.yml`, `com
 - **Sandbox Considerations:** All harness commands must run inside Docker Compose containers without requiring host Node.js/npm installations.
 
 ## Acceptance Criteria
-- [ ] `just format`, `just format-check`, `just lint-fix`, `just coverage`, `just deps`, `just audit`, and `just clean` are implemented in `stack.just` (and `stack.just.dist`) backed by `compose.stack.yml` (and `compose.stack.yml.dist`) services.
-- [ ] `just check` runs `lint`, `format-check`, and `test` and passes on the repository.
-- [ ] `just web-lint` validates `game-of-life/index.html` with `htmlhint` and `game-of-life/style.css` with `stylelint` inside Docker using `devDependencies` in `game-of-life/package.json`.
-- [ ] A Docker Compose named volume caches `/workdir/game-of-life/node_modules` so `js-lint`, `js-test`, `js-format`, `js-format-check`, `js-coverage`, and `web-lint` reuse installed dependencies (`[ -d node_modules/.bin ] || npm ci`) without reinstalling from scratch on every run.
-- [ ] `just docs-lint` in `justfile` + `compose.yml` lints markdown files outside `specs/` (including `evo/*.md` and root `*.md`) using `.markdownlint-cli2.jsonc`.
-- [ ] `just clean` tears down stack containers and named volumes (`docker compose -f compose.yml -f compose.stack.yml down --volumes --remove-orphans`) and removes temporary `coverage/` artifacts.
-- [ ] `STACK.md` is updated to document all new harness commands and the named volume caching strategy.
+- [x] `just format`, `just format-check`, `just lint-fix`, `just coverage`, `just deps`, `just audit`, and `just clean` are implemented in `stack.just` (and `stack.just.dist`) backed by `compose.stack.yml` (and `compose.stack.yml.dist`) services.
+- [x] `just check` runs `lint`, `format-check`, and `test` and passes on the repository.
+- [x] `just web-lint` validates `game-of-life/index.html` with `htmlhint` and `game-of-life/style.css` with `stylelint` inside Docker using `devDependencies` in `game-of-life/package.json`.
+- [x] A Docker Compose named volume caches `/workdir/game-of-life/node_modules` so `js-lint`, `js-test`, `js-format`, `js-format-check`, `js-coverage`, and `web-lint` reuse installed dependencies (`[ -d node_modules/.bin ] || npm ci`) without reinstalling from scratch on every run.
+- [x] `just docs-lint` in `justfile` + `compose.yml` lints markdown files outside `specs/` (including `evo/*.md` and root `*.md`) using `.markdownlint-cli2.jsonc`.
+- [x] `just clean` tears down stack containers and named volumes (`docker compose -f compose.yml -f compose.stack.yml down --volumes --remove-orphans`) and removes temporary `coverage/` artifacts.
+- [x] `STACK.md` is updated to document all new harness commands and the named volume caching strategy.
 
 ## Out of Scope
 - Headless browser / Playwright E2E setup (`evo/headless-browser-ui-verification.md`, handled in the next iteration).

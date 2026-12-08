@@ -10,48 +10,18 @@
 #    using `docker compose -f compose.yml -f compose.stack.yml`
 #
 # Design principles:
-# - `compose.yml` contains generic, stack-agnostic services (e.g., spec-lint)
-# - `compose.stack.yml` contains stack-specific services (e.g., js-lint, js-test, python-lint, etc.)
-# - Services in this file can override those in `compose.yml` (same service name)
-# - New services can be added here without modifying the base configuration
-#
-# Example for a JavaScript project:
-#
-# services:
-#   js-lint:
-#     image: node:20-alpine
-#     profiles: ["tools"]
-#     working_dir: /workdir/your-project
-#     volumes:
-#       - ./your-project:/workdir/your-project
-#     command: ["sh", "-c", "npm install && npx eslint . --ext .js --format stylish"]
-#
-#   js-test:
-#     image: node:20-alpine
-#     profiles: ["tools"]
-#     working_dir: /workdir/your-project
-#     volumes:
-#       - ./your-project:/workdir/your-project
-#     command: ["sh", "-c", "npm install && npx jest --config jest.config.js"]
-#
-# For multiple projects, use different service names (project1-lint, project2-test, etc.)
-# and update `stack.just` to reference the appropriate services.
+# - `compose.yml` contains generic, stack-agnostic services (e.g., spec-lint, docs-lint)
+# - `compose.stack.yml` contains stack-specific services (e.g., js-lint, js-test, web-lint)
+# - Use a named volume for dependency directories (e.g., node_modules) to cache installs across runs
 
 services:
   # Add your stack-specific services here
   # Example:
   # your-project-lint:
-  #   image: node:20-alpine
+  #   user: "${UID:-1000}:${GID:-1000}"
+  #   image: node:18-alpine
   #   profiles: ["tools"]
   #   working_dir: /workdir/your-project
   #   volumes:
   #     - ./your-project:/workdir/your-project
-  #   command: ["sh", "-c", "npm install && npx eslint . --ext .js --format stylish"]
-  #
-  # your-project-test:
-  #   image: node:20-alpine
-  #   profiles: ["tools"]
-  #   working_dir: /workdir/your-project
-  #   volumes:
-  #     - ./your-project:/workdir/your-project
-  #   command: ["sh", "-c", "npm install && npx jest --config jest.config.js"]
+  #   command: ["npx", "eslint", ".", "--ext", ".js", "--format", "stylish"]

@@ -1,12 +1,14 @@
 # Current Stack Implementation: JavaScript with Docker Compose
 
 ## Technology Stack
+
 - **Language:** JavaScript (vanilla)
-- **Linter:** ESLint + Prettier
+- **Linter:** ESLint + Prettier + HTMLHint + Stylelint
 - **Test framework:** Jest with jsdom environment
 - **Containerization:** Docker Compose
 
 ## Important Rules
+
 - **Use `docker compose`** (modern syntax), **not `docker-compose`**
 - Services require `UID`/`GID` environment variables from `.env`
 - Copy `.env.dist` to `.env` and adjust for your system
@@ -15,99 +17,54 @@
 ## File Structure & Responsibilities
 
 ### `stack.just` – Stack-Specific Implementation
-```makefile
-# JavaScript project linting and testing
-lint:
-    @docker compose -f compose.yml -f compose.stack.yml run --rm js-lint
 
-test:
-    @docker compose -f compose.yml -f compose.stack.yml run --rm js-test
-```
-- Implements the `lint` and `test` commands using Docker Compose services
-- Merges base configuration (`compose.yml`) with stack-specific configuration (`compose.stack.yml`)
-- Can be replaced for different tech stacks while keeping `justfile` unchanged
+Implements the `lint`, `format-check`, `test`, and management commands using Docker Compose services by merging `compose.yml` with `compose.stack.yml`.
 
 ### Docker Compose Configuration (Layered)
 
 #### `compose.yml` – Base Services (Stack-Agnostic)
-- `spec-lint`: Runs markdownlint on specification files
-- Contains only generic services that apply to any stack
-- Services use `UID`/`GID` from `.env` for proper file permissions
 
-#### `compose.stack.yml` – Stack-Specific Services (Git-Ignored)
-- `js-lint`: Runs ESLint + Prettier on JavaScript files
-- `js-test`: Runs Jest test suite with jsdom environment
-- Contains stack-specific services that extend/override base configuration
-- Created from template `compose.stack.yml.dist`
-- Can be customized per project without modifying the base configuration
+- `spec-lint`: Runs markdownlint on `specs/**/*.md`
+- `docs-lint`: Runs markdownlint on `*.md` and `evo/*.md`
 
-#### `compose.stack.yml.dist` – Template
-- Template file with documentation and examples
-- Copy to `compose.stack.yml` and customize for your stack
+#### `compose.stack.yml` – Stack-Specific Services
 
-### `.env.dist` → `.env`
-```bash
-# System user/group IDs for Docker containers
-UID=1000
-GID=1000
-```
-Copy to `.env` and adjust for your system. Required for Docker volume permissions.
+- `js-deps`: Populates the `game_of_life_node_modules` named volume (`npm ci`) with host `UID`/`GID` ownership
+- `js-lint` / `js-lint-fix`: Runs ESLint on JavaScript files
+- `js-format` / `js-format-check`: Runs Prettier on JS, CSS, HTML, and JSON files
+- `web-lint`: Runs `htmlhint` on `index.html` and `stylelint` on `*.css`
+- `js-test` / `js-coverage`: Runs Jest test suite (and coverage report) with jsdom environment
+- `js-audit`: Runs `npm audit --audit-level=high`
+- `js-serve`: Runs `node server.js` development server with live reload on port `3000`
 
-### Permission Management with Docker Volumes
-When Docker containers write files to mounted volumes (e.g., linters that auto-fix code), they must run with the same user/group IDs as the host system to avoid permission issues. The harness achieves this by:
+### Dependency Caching with Named Volumes
 
-1. **Environment variables:** `UID` and `GID` in `.env` capture the host user's IDs
-2. **Container user mapping:** Services in `compose.stack.yml` use `user: "${UID:-1000}:${GID:-1000}"`
-3. **Default fallback:** If `.env` is missing, defaults to UID=1000/GID=1000 (typical for first user on Linux)
+`compose.stack.yml` mounts a Docker Compose named volume (`game_of_life_node_modules`) at `/workdir/game-of-life/node_modules`:
 
-This ensures that any files created or modified by Docker containers (e.g., `node_modules/`, formatted files) are owned by the host user, preventing `Permission denied` errors when running subsequent commands outside containers.
+1. `js-deps` runs `npm ci` when `node_modules/.bin` is absent and aligns ownership to `${UID:-1000}:${GID:-1000}`.
+2. All tool services (`js-lint`, `js-test`, `js-format`, `web-lint`, etc.) depend on `js-deps` (`condition: service_completed_successfully`), reusing cached dependencies across runs without reinstalling from scratch.
+3. Run `just deps` to force a clean reinstall after `package-lock.json` changes, and `just clean` to remove containers, named volumes, and `game-of-life/coverage/`.
 
 ## Setup & Usage
 
 ### 1. Initial Setup
+
 ```bash
 cp .env.dist .env  # Adjust UID/GID if needed
-just setup         # Verifies dependencies
+just setup         # Verifies dependencies and activates git hooks
 ```
 
 ### 2. Daily Workflow
-- `just lint` → Runs ESLint via Docker (`js-lint` service)
-- `just test` → Runs Jest via Docker (`js-test` service)
-- `just check` → Runs both `lint` and `test` (mandatory gate)
 
-### 3. Git Hooks (Automatic)
-- `pre-commit`: Runs `just lint`
-- `pre-push`: Runs `just test`
-
-## Stack-Specific Constraints
-
-### Docker Permission Issues
-If Docker socket access is restricted (common in agent sandboxes):
-1. **Detect immediately:** `docker compose` commands fail with permission errors
-2. **Check `.env`:** Ensure `UID` and `GID` are set correctly
-3. **Fallback options:** Present user with: "Docker unavailable. Proceed with: a) Simplified validation (file checks), b) Manual execution needed, c) Adjust configuration?"
-
-### Node.js Version Compatibility
-- Uses Node.js 18-alpine in Docker containers
-- Some npm packages may warn about engine compatibility
-- Test suite requires `jest-environment-jsdom` (already in package.json)
-
-## Project Structure Example
-```
-game-of-life/           # JavaScript project directory
-├── index.html          # Web page
-├── style.css           # Styles
-├── script.js           # JavaScript logic
-├── package.json        # npm dependencies
-├── .eslintrc.js        # ESLint configuration
-├── .prettierrc         # Prettier configuration
-├── jest.config.js      # Jest configuration
-└── __tests__/          # Test files
-```
-
-## Adding New JavaScript Projects
-1. Create project directory with HTML/CSS/JS files
-2. Add ESLint, Prettier, Jest configurations
-3. Update `compose.stack.yml` with new services (or modify existing ones)
-4. Ensure `stack.just` commands reference the correct services
-5. If starting a new stack, copy `compose.stack.yml.dist` to `compose.stack.yml` and customize
+- `just deps` → Install/refresh `node_modules` in the Docker named volume
+- `just lint` → Run ESLint via Docker (`js-lint`)
+- `just lint-fix` → Auto-fix ESLint issues (`js-lint-fix`)
+- `just format` / `just format-check` → Format or verify formatting with Prettier
+- `just web-lint` → Validate HTML (`htmlhint`) and CSS (`stylelint`)
+- `just test` → Run Jest test suite (`js-test`)
+- `just coverage` → Run Jest with coverage report (`js-coverage`)
+- `just check` → Run `lint`, `format-check`, and `test` (mandatory gate)
+- `just audit` → Run `npm audit --audit-level=high`
+- `just docs-lint` → Lint repository markdown documentation outside `specs/`
+- `just serve` → Start development server with live reload on `http://127.0.0.1:3000`
+- `just clean` → Tear down containers, named volumes, and `coverage/` artifacts

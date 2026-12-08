@@ -8,6 +8,10 @@ deps:
 lint:
     @docker compose -f compose.yml -f compose.stack.yml run --rm js-lint
 
+# HTML and CSS linting
+web-lint:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm web-lint
+
 # Auto-fix ESLint issues
 lint-fix:
     @docker compose -f compose.yml -f compose.stack.yml run --rm js-lint-fix

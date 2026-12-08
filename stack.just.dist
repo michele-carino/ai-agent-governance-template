@@ -4,18 +4,24 @@
 # referenced in `justfile` that are not already defined there.
 #
 # Required recipes (referenced in `justfile`):
-# - `lint` — Static analysis and formatting
+# - `lint` — Static analysis
+# - `format-check` — Formatting verification
 # - `test` — Test suite execution
 #
 # Additional stack-specific recipes can be added as needed.
 #
 # Usage:
 # 1. Copy this file to `stack.just` (transient working file, removed by Development Mode cleanup)
-# 2. Implement the `lint` and `test` recipes for your technology stack
+# 2. Implement the required recipes for your technology stack
 
-# Static check and formatting
+# Static check
 lint:
     @echo "⚠️ [TEMPLATE] Configure your lint command in stack.just"
+    @exit 0
+
+# Formatting check
+format-check:
+    @echo "⚠️ [TEMPLATE] Configure your format-check command in stack.just"
     @exit 0
 
 # Test suite execution
@@ -23,10 +29,4 @@ test:
     @echo "⚠️ [TEMPLATE] Configure your test command in stack.just"
     @exit 0
 
-# Optional: Add stack-specific recipes below
-# Example:
-# build:
-#     @echo "Building stack-specific artifacts..."
-#
-# clean:
-#     @echo "Cleaning stack-specific artifacts..."
+# Optional stack-specific recipes: deps, lint-fix, format, web-lint, coverage, audit, serve, clean

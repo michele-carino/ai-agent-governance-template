@@ -45,6 +45,19 @@ services:
       - game_of_life_node_modules:/workdir/game-of-life/node_modules
     command: ["npx", "eslint", ".", "--ext", ".js", "--fix", "--format", "stylish"]
 
+  web-lint:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["sh", "-c", "npx htmlhint index.html && npx stylelint '*.css'"]
+
   js-format:
     user: "${UID:-1000}:${GID:-1000}"
     image: node:18-alpine
