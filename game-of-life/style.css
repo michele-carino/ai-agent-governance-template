@@ -117,6 +117,64 @@ main {
     opacity: 0.7;
 }
 
+.canvas-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+#game-canvas {
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    background-color: #f8f9fa;
+    max-width: 100%;
+    cursor: pointer;
+}
+
+.config-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.config-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.config-group label,
+.config-label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.config-group input[type="number"] {
+    width: 70px;
+    padding: 0.5rem;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.config-group input[type="range"] {
+    cursor: pointer;
+}
+
+#speed-label {
+    min-width: 60px;
+    font-family: monospace;
+    color: var(--primary-color);
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
 .info-section {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -203,6 +261,15 @@ footer p {
     .controls {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .config-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .config-group {
+        justify-content: center;
     }
     
     .btn {
