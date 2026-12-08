@@ -3,7 +3,8 @@ const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './e2e',
-  timeout: 30000,
+  timeout: 15000,
+  globalTimeout: 90000,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: 0,

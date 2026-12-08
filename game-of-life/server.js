@@ -35,29 +35,18 @@ const wss = new WebSocket.Server({ server });
 // HTTP request logging
 app.use(morgan('dev'));
 
-// Serve static files from current directory
-app.use(express.static(__dirname));
-
-// Inject WebSocket live reload script into HTML responses
-app.use((req, res, next) => {
-  const originalSend = res.send;
-
-  res.send = function (body) {
-    // Only inject into HTML responses
-    if (
-      typeof body === 'string' &&
-      res.get('Content-Type')?.includes('text/html') &&
-      body.includes('</body>')
-    ) {
-      const wsScript = `
+// Inject WebSocket live reload script into index.html
+function injectLiveReloadScript(html) {
+  if (!html.includes('</body>')) return html;
+  const wsScript = `
         <script>
           (function() {
             const ws = new WebSocket('ws://' + window.location.host);
-            
+
             ws.onopen = function() {
               console.log('Live reload WebSocket connected');
             };
-            
+
             ws.onmessage = function(event) {
               const data = JSON.parse(event.data);
               if (data.type === 'reload') {
@@ -65,11 +54,11 @@ app.use((req, res, next) => {
                 window.location.reload();
               }
             };
-            
+
             ws.onerror = function(error) {
               console.error('Live reload WebSocket error:', error);
             };
-            
+
             ws.onclose = function() {
               console.log('Live reload WebSocket disconnected');
               // Attempt reconnect after 1 second
@@ -80,25 +69,22 @@ app.use((req, res, next) => {
           })();
         </script>
       `;
+  return html.replace('</body>', wsScript + '\n</body>');
+}
 
-      body = body.replace('</body>', wsScript + '\n</body>');
-    }
-
-    return originalSend.call(this, body);
-  };
-
-  next();
-});
-
-// Default route - serve index.html
-app.get('/', (req, res) => {
+// Serve index.html with live-reload WebSocket script before static middleware
+app.get(['/', '/index.html'], (req, res) => {
   const indexPath = path.join(__dirname, 'index.html');
   if (fs.existsSync(indexPath)) {
-    res.sendFile(indexPath);
+    const html = fs.readFileSync(indexPath, 'utf8');
+    res.type('html').send(injectLiveReloadScript(html));
   } else {
     res.status(404).send('index.html not found');
   }
 });
+
+// Serve static files from current directory
+app.use(express.static(__dirname));
 
 // WebSocket connection handling
 const clients = new Set();
