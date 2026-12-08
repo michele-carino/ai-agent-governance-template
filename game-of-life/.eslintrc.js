@@ -20,5 +20,15 @@ module.exports = {
     'jest/prefer-to-have-length': 'warn',
     'jest/valid-expect': 'error',
   },
-  ignorePatterns: ['node_modules/', 'coverage/', '*.min.js'],
+  ignorePatterns: ['node_modules/', 'coverage/', 'test-results/', 'playwright-report/', '*.min.js'],
+  overrides: [
+    {
+      files: ['e2e/**/*.js'],
+      rules: {
+        'jest/valid-expect': 'off',
+        'jest/no-done-callback': 'off',
+        'jest/expect-expect': 'off',
+      },
+    },
+  ],
 };

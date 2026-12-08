@@ -6,7 +6,10 @@ module.exports = {
     '!**/coverage/**',
     '!**/.eslintrc.js',
     '!**/jest.config.js',
+    '!**/playwright.config.js',
+    '!**/e2e/**',
   ],
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/'],
   coverageThreshold: {
     global: {
       branches: 0,

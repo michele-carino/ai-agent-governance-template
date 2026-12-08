@@ -40,6 +40,11 @@ audit:
 serve:
     @docker compose -f compose.yml -f compose.stack.yml up js-serve
 
+# End-to-end headless browser tests (Playwright)
+e2e:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm js-e2e
+    @docker compose -f compose.yml -f compose.stack.yml stop js-serve
+
 # Tear down stack containers, named volumes, and temporary artifacts
 clean:
     @docker compose -f compose.yml -f compose.stack.yml --profile tools down --volumes --remove-orphans

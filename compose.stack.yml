@@ -139,4 +139,28 @@ services:
     environment:
       - PORT=3000
       - HOST=0.0.0.0
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
     command: ["npm", "run", "serve"]
+
+  js-e2e:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: mcr.microsoft.com/playwright:v1.49.0-noble
+    profiles: ["tools"]
+    shm_size: "1gb"
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+      js-serve:
+        condition: service_healthy
+    environment:
+      - BASE_URL=http://js-serve:3000
+      - HOME=/tmp
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npx", "playwright", "test"]
