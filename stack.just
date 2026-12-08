@@ -45,7 +45,12 @@ e2e:
     @docker compose -f compose.yml -f compose.stack.yml run --rm js-e2e
     @docker compose -f compose.yml -f compose.stack.yml stop js-serve
 
+# Capture desktop/mobile UI screenshots and console diagnostics
+ui-inspect:
+    @docker compose -f compose.yml -f compose.stack.yml run --rm js-e2e node e2e/inspect.js
+    @docker compose -f compose.yml -f compose.stack.yml stop js-serve
+
 # Tear down stack containers, named volumes, and temporary artifacts
 clean:
     @docker compose -f compose.yml -f compose.stack.yml --profile tools down --volumes --remove-orphans
-    @rm -rf game-of-life/coverage
+    @rm -rf game-of-life/coverage game-of-life/test-results game-of-life/playwright-report

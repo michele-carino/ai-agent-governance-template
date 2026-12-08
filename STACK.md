@@ -35,7 +35,8 @@ Implements the `lint`, `format-check`, `test`, and management commands using Doc
 - `web-lint`: Runs `htmlhint` on `index.html` and `stylelint` on `*.css`
 - `js-test` / `js-coverage`: Runs Jest test suite (and coverage report) with jsdom environment
 - `js-audit`: Runs `npm audit --audit-level=high`
-- `js-serve`: Runs `node server.js` development server with live reload on port `3000`
+- `js-serve`: Runs `node server.js` development server with live reload on port `3000` (with Docker `healthcheck`)
+- `js-e2e`: Runs headless Chromium via Playwright (`mcr.microsoft.com/playwright:v1.49.0-noble`) against `http://js-serve:3000`
 
 ### Dependency Caching with Named Volumes
 
@@ -67,4 +68,6 @@ just setup         # Verifies dependencies and activates git hooks
 - `just audit` → Run `npm audit --audit-level=high`
 - `just docs-lint` → Lint repository markdown documentation outside `specs/`
 - `just serve` → Start development server with live reload on `http://127.0.0.1:3000`
-- `just clean` → Tear down containers, named volumes, and `coverage/` artifacts
+- `just e2e` → Run Playwright headless Chromium E2E tests against `js-serve`
+- `just ui-inspect` → Capture desktop/mobile screenshots in `game-of-life/test-results/` and print browser console/page errors
+- `just clean` → Tear down containers, named volumes, and `coverage/`, `test-results/`, `playwright-report/` artifacts

@@ -24,4 +24,16 @@ services:
   #   working_dir: /workdir/your-project
   #   volumes:
   #     - ./your-project:/workdir/your-project
-  #   command: ["npx", "eslint", ".", "--ext", ".js", "--format", "stylish"]
+  # your-project-e2e:
+  #   user: "${UID:-1000}:${GID:-1000}"
+  #   image: mcr.microsoft.com/playwright:v1.49.0-noble
+  #   profiles: ["tools"]
+  #   shm_size: "1gb"
+  #   working_dir: /workdir/your-project
+  #   environment:
+  #     - BASE_URL=http://your-project-serve:3000
+  #     - HOME=/tmp
+  #   volumes:
+  #     - ./your-project:/workdir/your-project
+  #     - your_project_node_modules:/workdir/your-project/node_modules
+  #   command: ["npx", "playwright", "test"]

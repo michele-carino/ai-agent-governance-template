@@ -29,4 +29,4 @@ test:
     @echo "⚠️ [TEMPLATE] Configure your test command in stack.just"
     @exit 0
 
-# Optional stack-specific recipes: deps, lint-fix, format, web-lint, coverage, audit, serve, clean
+# Optional stack-specific recipes: deps, lint-fix, format, web-lint, coverage, audit, serve, e2e, ui-inspect, clean
