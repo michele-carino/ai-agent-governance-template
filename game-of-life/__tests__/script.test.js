@@ -1,5 +1,29 @@
 // Test file for Game of Life project
-const { updateTimestamp, createGrid, countNeighbors, nextGeneration } = require('../script.js');
+const {
+  updateTimestamp,
+  createGrid,
+  countNeighbors,
+  nextGeneration,
+  cloneGrid,
+  toggleCell,
+  clampDimension,
+  getPattern,
+  centerPlacement,
+  placePattern,
+  drawGrid,
+  gameState,
+  resetGameState,
+  startSimulation,
+  pauseSimulation,
+  resetSimulation,
+  nextGenerationStep,
+  stepOnce,
+  setSpeed,
+  setDimensions,
+  seedPattern,
+  onCanvasClick,
+  render,
+} = require('../script.js');
 
 describe('Game of Life utilities', () => {
   describe('updateTimestamp', () => {
@@ -210,6 +234,329 @@ describe('Game of Life utilities', () => {
       const next = nextGeneration(grid);
       expect(next).toHaveLength(4);
       expect(next[0]).toHaveLength(7);
+    });
+  });
+});
+
+describe('Interactive game (GOL-004)', () => {
+  beforeEach(() => {
+    // Clear the DOM so render() short-circuits (jsdom has no canvas support)
+    document.body.innerHTML = '';
+    resetGameState();
+  });
+
+  afterEach(() => {
+    resetGameState();
+    jest.useRealTimers();
+  });
+
+  describe('cloneGrid', () => {
+    it('should create a deep copy independent of the original', () => {
+      const grid = [
+        [true, false],
+        [false, true],
+      ];
+      const copy = cloneGrid(grid);
+      expect(copy).toEqual(grid);
+      expect(copy).not.toBe(grid);
+      copy[0][0] = false;
+      expect(grid[0][0]).toBe(true);
+    });
+  });
+
+  describe('toggleCell', () => {
+    it('should toggle a dead cell to alive without mutating the original', () => {
+      const grid = createGrid(3, 3);
+      const next = toggleCell(grid, 1, 1);
+      expect(next[1][1]).toBe(true);
+      expect(grid[1][1]).toBe(false);
+    });
+
+    it('should toggle an alive cell to dead', () => {
+      const grid = [[true]];
+      const next = toggleCell(grid, 0, 0);
+      expect(next[0][0]).toBe(false);
+    });
+
+    it('should ignore out-of-bounds coordinates', () => {
+      const grid = createGrid(3, 3);
+      const next = toggleCell(grid, 5, 5);
+      expect(next).toEqual(grid);
+    });
+  });
+
+  describe('clampDimension', () => {
+    it('should clamp values below the minimum', () => {
+      expect(clampDimension(1)).toBe(5);
+    });
+
+    it('should clamp values above the maximum', () => {
+      expect(clampDimension(200)).toBe(100);
+    });
+
+    it('should keep values within bounds', () => {
+      expect(clampDimension(40)).toBe(40);
+    });
+
+    it('should return null for non-numeric input', () => {
+      expect(clampDimension('abc')).toBeNull();
+    });
+  });
+
+  describe('getPattern', () => {
+    it('should return the glider pattern', () => {
+      expect(getPattern('glider')).toEqual([
+        [0, 1],
+        [1, 2],
+        [2, 0],
+        [2, 1],
+        [2, 2],
+      ]);
+    });
+
+    it('should return the blinker pattern', () => {
+      expect(getPattern('blinker')).toEqual([
+        [0, 0],
+        [0, 1],
+        [0, 2],
+      ]);
+    });
+
+    it('should return null for an unknown pattern', () => {
+      expect(getPattern('nonexistent')).toBeNull();
+    });
+  });
+
+  describe('centerPlacement', () => {
+    it('should center a 3x3 pattern on a larger grid', () => {
+      const cells = [
+        [0, 0],
+        [0, 2],
+        [2, 0],
+        [2, 1],
+        [2, 2],
+      ];
+      const [startRow, startCol] = centerPlacement(10, 10, cells);
+      expect(startRow).toBe(3);
+      expect(startCol).toBe(3);
+    });
+
+    it('should not produce negative offsets on a small grid', () => {
+      const cells = [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+      ];
+      const [startRow, startCol] = centerPlacement(5, 5, cells);
+      expect(startRow).toBeGreaterThanOrEqual(0);
+      expect(startCol).toBeGreaterThanOrEqual(0);
+    });
+  });
+
+  describe('placePattern', () => {
+    it('should place the pattern cells on the grid', () => {
+      const grid = createGrid(10, 10);
+      const cells = [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+      ];
+      const next = placePattern(grid, cells, 2, 3);
+      expect(next[2][3]).toBe(true);
+      expect(next[2][4]).toBe(true);
+      expect(next[2][5]).toBe(true);
+      expect(next[3][3]).toBe(false);
+    });
+
+    it('should not mutate the original grid', () => {
+      const grid = createGrid(10, 10);
+      placePattern(grid, [[0, 0]], 0, 0);
+      expect(grid[0][0]).toBe(false);
+    });
+  });
+
+  describe('drawGrid', () => {
+    it('should paint the background, live cells, and grid lines', () => {
+      const counters = { fillRect: 0, stroke: 0 };
+      const fakeCtx = {
+        fillStyle: '',
+        strokeStyle: '',
+        lineWidth: 0,
+        fillRect: () => {
+          counters.fillRect += 1;
+        },
+        beginPath: () => {},
+        moveTo: () => {},
+        lineTo: () => {},
+        stroke: () => {
+          counters.stroke += 1;
+        },
+      };
+      const grid = [
+        [true, false],
+        [false, true],
+      ];
+      drawGrid(fakeCtx, grid, 10);
+      // 1 background + 2 live cells
+      expect(counters.fillRect).toBe(3);
+      // (width+1) vertical + (height+1) horizontal grid lines
+      expect(counters.stroke).toBe(6);
+    });
+  });
+
+  describe('setDimensions', () => {
+    it('should change the grid dimensions', () => {
+      setDimensions(20, 15);
+      expect(gameState.width).toBe(20);
+      expect(gameState.height).toBe(15);
+      expect(gameState.grid).toHaveLength(15);
+      expect(gameState.grid[0]).toHaveLength(20);
+    });
+
+    it('should clamp dimensions to the allowed bounds', () => {
+      setDimensions(1, 200);
+      expect(gameState.width).toBe(5);
+      expect(gameState.height).toBe(100);
+    });
+
+    it('should clear the seed', () => {
+      seedPattern('blinker');
+      startSimulation();
+      expect(gameState.seed).not.toBeNull();
+      setDimensions(25, 25);
+      expect(gameState.seed).toBeNull();
+    });
+
+    it('should ignore invalid dimensions', () => {
+      setDimensions('abc', 20);
+      expect(gameState.width).toBe(40);
+    });
+  });
+
+  describe('seedPattern', () => {
+    const countLive = (grid) =>
+      grid.reduce((sum, row) => sum + row.filter(Boolean).length, 0);
+
+    it('should place a glider (5 live cells) on the grid', () => {
+      seedPattern('glider');
+      expect(countLive(gameState.grid)).toBe(5);
+    });
+
+    it('should not seed while the simulation is running', () => {
+      startSimulation();
+      seedPattern('glider');
+      expect(countLive(gameState.grid)).toBe(0);
+    });
+
+    it('should ignore an unknown pattern', () => {
+      seedPattern('nonexistent');
+      expect(countLive(gameState.grid)).toBe(0);
+    });
+  });
+
+  describe('simulation controls', () => {
+    it('startSimulation should set running and capture the seed', () => {
+      seedPattern('blinker');
+      const gridBefore = cloneGrid(gameState.grid);
+      startSimulation();
+      expect(gameState.running).toBe(true);
+      expect(gameState.seed).toEqual(gridBefore);
+    });
+
+    it('pauseSimulation should stop the simulation and clear the timer', () => {
+      startSimulation();
+      pauseSimulation();
+      expect(gameState.running).toBe(false);
+      expect(gameState.timerId).toBeNull();
+    });
+
+    it('stepOnce should advance one generation', () => {
+      seedPattern('blinker');
+      const before = cloneGrid(gameState.grid);
+      stepOnce();
+      expect(gameState.grid).not.toEqual(before);
+    });
+
+    it('nextGenerationStep should advance when not running', () => {
+      seedPattern('blinker');
+      const before = cloneGrid(gameState.grid);
+      nextGenerationStep();
+      expect(gameState.grid).not.toEqual(before);
+    });
+
+    it('nextGenerationStep should do nothing while running', () => {
+      seedPattern('blinker');
+      startSimulation();
+      const gridAtStart = cloneGrid(gameState.grid);
+      nextGenerationStep();
+      expect(gameState.grid).toEqual(gridAtStart);
+    });
+
+    it('resetSimulation should restore the last seed', () => {
+      seedPattern('blinker');
+      startSimulation();
+      stepOnce();
+      expect(gameState.grid).not.toEqual(gameState.seed);
+      resetSimulation();
+      expect(gameState.grid).toEqual(gameState.seed);
+    });
+
+    it('resetSimulation should clear to empty when no seed exists', () => {
+      seedPattern('blinker');
+      resetSimulation();
+      const live = gameState.grid.reduce(
+        (sum, row) => sum + row.filter(Boolean).length,
+        0
+      );
+      expect(live).toBe(0);
+    });
+
+    it('setSpeed should clamp the speed to [1, 30]', () => {
+      setSpeed(100);
+      expect(gameState.speed).toBe(30);
+      setSpeed(0);
+      expect(gameState.speed).toBe(1);
+      setSpeed(15);
+      expect(gameState.speed).toBe(15);
+    });
+  });
+
+  describe('game loop (fake timers)', () => {
+    it('should advance generations on the timer', () => {
+      jest.useFakeTimers();
+      seedPattern('glider');
+      startSimulation();
+      const gridAtStart = cloneGrid(gameState.grid);
+      // speed 10 => 100ms interval => at least one generation elapses
+      jest.advanceTimersByTime(100);
+      expect(gameState.grid).not.toEqual(gridAtStart);
+    });
+  });
+
+  describe('onCanvasClick', () => {
+    const fakeCanvas = {
+      width: 600,
+      height: 450,
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 600, height: 450 }),
+    };
+
+    it('should toggle the cell under the pointer', () => {
+      // cellSize 15 => col = floor(16/15) = 1, row = floor(31/15) = 2
+      onCanvasClick({ currentTarget: fakeCanvas, clientX: 16, clientY: 31 });
+      expect(gameState.grid[2][1]).toBe(true);
+    });
+
+    it('should not toggle while the simulation is running', () => {
+      startSimulation();
+      onCanvasClick({ currentTarget: fakeCanvas, clientX: 16, clientY: 31 });
+      expect(gameState.grid[2][1]).toBe(false);
+    });
+  });
+
+  describe('render', () => {
+    it('should not throw when the canvas element is absent', () => {
+      document.body.innerHTML = '';
+      expect(() => render()).not.toThrow();
     });
   });
 });

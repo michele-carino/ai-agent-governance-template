@@ -2,7 +2,7 @@
 
 - **Task ID:** `GOL-004`
 - **Slug:** `interactive-game-ui`
-- **Status:** `active`
+- **Status:** `archived`
 
 ## Goal
 Make the Conway's Game of Life playable in the browser by adding canvas-based grid rendering, working Start/Pause/Reset/Next Generation controls, an adjustable-speed game loop, click-to-toggle cell editing, and preset patterns, and by repairing the corrupted markup in `game-of-life/index.html`.
@@ -20,16 +20,16 @@ Make the Conway's Game of Life playable in the browser by adding canvas-based gr
 
 ## Acceptance Criteria
 - [x] `index.html` is well-formed, valid HTML with no malformed tags, preserving the existing page structure (header, game area, controls, info sections, footer with timestamp); stale "Project Status" indicators are updated.
-- [ ] The grid is rendered on a `<canvas>` element reflecting the current `boolean[][]` state each generation.
-- [ ] Grid dimensions are user-configurable within sane bounds (e.g., 5–100 per axis); changing dimensions resets the grid (and seed) to the new size.
-- [ ] Clicking/tapping a cell toggles its alive/dead state when the simulation is not running (stopped or paused).
-- [ ] At least two preset patterns (glider and blinker) can be seeded onto the grid via UI controls.
-- [ ] Start begins the simulation and captures the seed; Pause halts it; Next Generation advances exactly one generation when not running.
-- [ ] Simulation speed is adjustable via a UI control (e.g., slider) and takes effect while running.
-- [ ] Reset restores the last seed, or clears to an empty grid if no Start has occurred since load/dimension change.
-- [ ] The game loop drives generations on a timer and updates the canvas each step.
-- [ ] New state/UI logic is unit-tested under jsdom (canvas context mocked/stubbed as needed); all existing tests keep passing.
-- [ ] `just lint`, `just test`, and `just check` pass.
+- [x] The grid is rendered on a `<canvas>` element reflecting the current `boolean[][]` state each generation.
+- [x] Grid dimensions are user-configurable within sane bounds (e.g., 5–100 per axis); changing dimensions resets the grid (and seed) to the new size.
+- [x] Clicking/tapping a cell toggles its alive/dead state when the simulation is not running (stopped or paused).
+- [x] At least two preset patterns (glider and blinker) can be seeded onto the grid via UI controls.
+- [x] Start begins the simulation and captures the seed; Pause halts it; Next Generation advances exactly one generation when not running.
+- [x] Simulation speed is adjustable via a UI control (e.g., slider) and takes effect while running.
+- [x] Reset restores the last seed, or clears to an empty grid if no Start has occurred since load/dimension change.
+- [x] The game loop drives generations on a timer and updates the canvas each step.
+- [x] New state/UI logic is unit-tested under jsdom (canvas context mocked/stubbed as needed); all existing tests keep passing.
+- [x] `just lint`, `just test`, and `just check` pass.
 
 ## Out of Scope
 - Hot Module Replacement, server/API changes, deployment, performance optimization.
