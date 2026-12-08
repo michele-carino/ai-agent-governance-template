@@ -400,12 +400,16 @@ function setupEventListeners() {
     inputWidth.addEventListener('change', () => {
       const h = inputHeight ? inputHeight.value : gameState.height;
       setDimensions(inputWidth.value, h);
+      inputWidth.value = String(gameState.width);
+      if (inputHeight) inputHeight.value = String(gameState.height);
     });
   }
   if (inputHeight) {
     inputHeight.addEventListener('change', () => {
       const w = inputWidth ? inputWidth.value : gameState.width;
       setDimensions(w, inputHeight.value);
+      inputHeight.value = String(gameState.height);
+      if (inputWidth) inputWidth.value = String(gameState.width);
     });
   }
   if (inputSpeed) {

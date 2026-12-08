@@ -331,27 +331,30 @@ test.describe("Conway's Game of Life Live E2E Suite", () => {
     await expect(canvas).toHaveAttribute('height', '225');
     expect(await getLiveCells(page, 20, 15)).toEqual([]);
 
-    // T20: Clamping below 5 and above 100
+    // T20: Clamping below 5 and above 100 (canvas and input value both sync)
     await page.fill('#input-width', '2');
     await page.locator('#input-width').dispatchEvent('change');
     await expect(canvas).toHaveAttribute('width', '75');
+    await expect(page.locator('#input-width')).toHaveValue('5');
 
     await page.fill('#input-width', '150');
     await page.locator('#input-width').dispatchEvent('change');
     await expect(canvas).toHaveAttribute('width', '1500');
+    await expect(page.locator('#input-width')).toHaveValue('100');
 
     // Restore manageable 20x15
     await page.fill('#input-width', '20');
     await page.locator('#input-width').dispatchEvent('change');
     await expect(canvas).toHaveAttribute('width', '300');
 
-    // T21: Invalid/non-numeric input leaves current dimensions intact
+    // T21: Invalid/non-numeric input leaves current dimensions intact and restores input value
     await page.evaluate(() => {
       const input = document.getElementById('input-width');
       input.value = '';
       input.dispatchEvent(new Event('change'));
     });
     await expect(canvas).toHaveAttribute('width', '300');
+    await expect(page.locator('#input-width')).toHaveValue('20');
 
     // T22: Speed slider updates #speed-label and applies immediately while running
     await page.locator('#input-speed').fill('1');
