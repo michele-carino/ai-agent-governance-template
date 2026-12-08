@@ -1,35 +1,129 @@
 # Stack-specific Docker Compose override for JavaScript project
 # This file extends compose.yml with JavaScript-specific services
 
+volumes:
+  game_of_life_node_modules:
+
 services:
-  js-lint:
-    user: "${UID:-1000}:${GID:-1000}"
+  js-deps:
     image: node:18-alpine
     profiles: ["tools"]
     working_dir: /workdir/game-of-life
     volumes:
       - ./game-of-life:/workdir/game-of-life
-    command: ["sh", "-c", "npm install && npx eslint . --ext .js --format stylish"]
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command:
+      [
+        "sh",
+        "-c",
+        "[ -d node_modules/.bin ] || (npm ci && chown -R ${UID:-1000}:${GID:-1000} /workdir/game-of-life/node_modules)",
+      ]
+
+  js-lint:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npx", "eslint", ".", "--ext", ".js", "--format", "stylish"]
+
+  js-lint-fix:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npx", "eslint", ".", "--ext", ".js", "--fix", "--format", "stylish"]
+
+  js-format:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npx", "prettier", "--write", "."]
+
+  js-format-check:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npx", "prettier", "--check", "."]
 
   js-test:
     user: "${UID:-1000}:${GID:-1000}"
     image: node:18-alpine
     profiles: ["tools"]
     working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
     volumes:
       - ./game-of-life:/workdir/game-of-life
-    command: ["sh", "-c", "npm install && npx jest --config jest.config.js"]
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npx", "jest", "--config", "jest.config.js"]
+
+  js-coverage:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npx", "jest", "--config", "jest.config.js", "--coverage"]
+
+  js-audit:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
+    command: ["npm", "audit", "--audit-level=high"]
 
   js-serve:
     user: "${UID:-1000}:${GID:-1000}"
     image: node:18-alpine
     profiles: ["tools"]
     working_dir: /workdir/game-of-life
+    depends_on:
+      js-deps:
+        condition: service_completed_successfully
     volumes:
       - ./game-of-life:/workdir/game-of-life
+      - game_of_life_node_modules:/workdir/game-of-life/node_modules
     ports:
       - "127.0.0.1:3000:3000"
     environment:
       - PORT=3000
       - HOST=0.0.0.0
-    command: ["sh", "-c", "npm install && npm run serve"]
+    command: ["npm", "run", "serve"]

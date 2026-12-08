@@ -2,7 +2,7 @@
 
 /**
  * Development server with live reload for Game of Life project
- * 
+ *
  * Features:
  * - Serves static files from current directory
  * - Live reload via WebSocket when files change
@@ -41,13 +41,14 @@ app.use(express.static(__dirname));
 // Inject WebSocket live reload script into HTML responses
 app.use((req, res, next) => {
   const originalSend = res.send;
-  
-  res.send = function(body) {
+
+  res.send = function (body) {
     // Only inject into HTML responses
-    if (typeof body === 'string' && 
-        res.get('Content-Type')?.includes('text/html') &&
-        body.includes('</body>')) {
-      
+    if (
+      typeof body === 'string' &&
+      res.get('Content-Type')?.includes('text/html') &&
+      body.includes('</body>')
+    ) {
       const wsScript = `
         <script>
           (function() {
@@ -79,13 +80,13 @@ app.use((req, res, next) => {
           })();
         </script>
       `;
-      
+
       body = body.replace('</body>', wsScript + '\n</body>');
     }
-    
+
     return originalSend.call(this, body);
   };
-  
+
   next();
 });
 
@@ -102,14 +103,14 @@ app.get('/', (req, res) => {
 // WebSocket connection handling
 const clients = new Set();
 
-wss.on('connection', (ws) => {
+wss.on('connection', ws => {
   clients.add(ws);
-  
+
   ws.on('close', () => {
     clients.delete(ws);
   });
-  
-  ws.on('error', (error) => {
+
+  ws.on('error', error => {
     console.error('WebSocket error:', error);
   });
 });
@@ -122,41 +123,41 @@ const watcher = chokidar.watch(WATCH_PATTERNS, {
   cwd: __dirname,
 });
 
-watcher.on('change', (filePath) => {
+watcher.on('change', filePath => {
   console.log(`File changed: ${filePath}`);
-  
+
   // Notify all connected clients to reload
-  clients.forEach((client) => {
+  clients.forEach(client => {
     if (client.readyState === WebSocket.OPEN) {
       client.send(JSON.stringify({ type: 'reload', file: filePath }));
     }
   });
 });
 
-watcher.on('error', (error) => {
+watcher.on('error', error => {
   console.error('File watcher error:', error);
 });
 
 // Graceful shutdown handling
 const shutdown = () => {
   console.log('\nShutting down server...');
-  
+
   // Close WebSocket server
   wss.close(() => {
     console.log('WebSocket server closed');
   });
-  
+
   // Close file watcher
   watcher.close().then(() => {
     console.log('File watcher closed');
   });
-  
+
   // Close HTTP server
   server.close(() => {
     console.log('HTTP server closed');
     process.exit(0);
   });
-  
+
   // Force exit after 5 seconds
   setTimeout(() => {
     console.error('Forcing shutdown...');
@@ -179,7 +180,7 @@ server.listen(PORT, HOST, () => {
 });
 
 // Handle server errors
-server.on('error', (error) => {
+server.on('error', error => {
   if (error.code === 'EADDRINUSE') {
     console.error(`Port ${PORT} is already in use. Try a different port:`);
     console.error(`  PORT=3001 node server.js`);

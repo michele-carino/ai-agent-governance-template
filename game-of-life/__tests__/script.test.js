@@ -79,8 +79,8 @@ describe('Game of Life utilities', () => {
     // Test grid: 3x3 with center alive
     const grid3x3 = [
       [false, false, false],
-      [false, true,  false],
-      [false, false, false]
+      [false, true, false],
+      [false, false, false],
     ];
 
     it('should count 0 neighbors for isolated cell', () => {
@@ -89,9 +89,9 @@ describe('Game of Life utilities', () => {
 
     it('should count neighbors in all 8 directions', () => {
       const grid = [
-        [true,  true,  true],
-        [true,  false, true],
-        [true,  true,  true]
+        [true, true, true],
+        [true, false, true],
+        [true, true, true],
       ];
       expect(countNeighbors(grid, 1, 1)).toBe(8);
     });
@@ -107,9 +107,9 @@ describe('Game of Life utilities', () => {
 
     it('should count diagonal neighbors', () => {
       const grid = [
-        [true,  false, false],
+        [true, false, false],
         [false, false, false],
-        [false, false, true]
+        [false, false, true],
       ];
       expect(countNeighbors(grid, 1, 1)).toBe(2); // both diagonals
     });
@@ -138,8 +138,8 @@ describe('Game of Life utilities', () => {
       // Single live cell in center
       const grid = [
         [false, false, false],
-        [false, true,  false],
-        [false, false, false]
+        [false, true, false],
+        [false, false, false],
       ];
       const next = nextGeneration(grid);
       expect(next[1][1]).toBe(false); // dies
@@ -148,8 +148,8 @@ describe('Game of Life utilities', () => {
     it('should apply survival rule (live cell with 2 or 3 neighbors lives)', () => {
       // Block pattern (2x2 alive) - each cell has 3 neighbors
       const grid = [
-        [true,  true],
-        [true,  true]
+        [true, true],
+        [true, true],
       ];
       const next = nextGeneration(grid);
       expect(next[0][0]).toBe(true);
@@ -161,9 +161,9 @@ describe('Game of Life utilities', () => {
     it('should apply overpopulation rule (live cell with >3 neighbors dies)', () => {
       // Center cell with 4 neighbors
       const grid = [
-        [true,  true,  true],
-        [true,  true,  false],
-        [false, false, false]
+        [true, true, true],
+        [true, true, false],
+        [false, false, false],
       ];
       const next = nextGeneration(grid);
       expect(next[1][1]).toBe(false); // dies (4 neighbors)
@@ -174,7 +174,7 @@ describe('Game of Life utilities', () => {
       const grid = [
         [false, true, false],
         [false, true, false],
-        [false, true, false]
+        [false, true, false],
       ];
       const next = nextGeneration(grid);
       // Should become horizontal line
@@ -434,8 +434,7 @@ describe('Interactive game (GOL-004)', () => {
   });
 
   describe('seedPattern', () => {
-    const countLive = (grid) =>
-      grid.reduce((sum, row) => sum + row.filter(Boolean).length, 0);
+    const countLive = grid => grid.reduce((sum, row) => sum + row.filter(Boolean).length, 0);
 
     it('should place a glider (5 live cells) on the grid', () => {
       seedPattern('glider');
@@ -504,10 +503,7 @@ describe('Interactive game (GOL-004)', () => {
     it('resetSimulation should clear to empty when no seed exists', () => {
       seedPattern('blinker');
       resetSimulation();
-      const live = gameState.grid.reduce(
-        (sum, row) => sum + row.filter(Boolean).length,
-        0
-      );
+      const live = gameState.grid.reduce((sum, row) => sum + row.filter(Boolean).length, 0);
       expect(live).toBe(0);
     });
 

@@ -1,90 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Conway's Game of Life</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
     <div class="container">
-        <header>
-            <h1><i class="fas fa-gamepad"></i> Welcome to Conway's Game of Life</h1>
-            <p class="subtitle">A cellular automaton devised by mathematician John Horton Conway</p>
-        </header>
+      <header>
+        <h1><i class="fas fa-gamepad"></i> Welcome to Conway's Game of Life</h1>
+        <p class="subtitle">A cellular automaton devised by mathematician John Horton Conway</p>
+      </header>
 
-        <main>
-            <div class="game-area">
-                <div class="canvas-wrapper">
-                    <canvas id="game-canvas" width="600" height="450" aria-label="Game of Life grid"></canvas>
-                </div>
+      <main>
+        <div class="game-area">
+          <div class="canvas-wrapper">
+            <canvas
+              id="game-canvas"
+              width="600"
+              height="450"
+              aria-label="Game of Life grid"
+            ></canvas>
+          </div>
 
-                <div class="controls">
-                    <button class="btn" id="btn-start" type="button"><i class="fas fa-play"></i> Start Simulation</button>
-                    <button class="btn" id="btn-pause" type="button"><i class="fas fa-pause"></i> Pause</button>
-                    <button class="btn" id="btn-reset" type="button"><i class="fas fa-redo"></i> Reset</button>
-                    <button class="btn" id="btn-next" type="button"><i class="fas fa-fast-forward"></i> Next Generation</button>
-                </div>
+          <div class="controls">
+            <button class="btn" id="btn-start" type="button">
+              <i class="fas fa-play"></i> Start Simulation
+            </button>
+            <button class="btn" id="btn-pause" type="button">
+              <i class="fas fa-pause"></i> Pause
+            </button>
+            <button class="btn" id="btn-reset" type="button">
+              <i class="fas fa-redo"></i> Reset
+            </button>
+            <button class="btn" id="btn-next" type="button">
+              <i class="fas fa-fast-forward"></i> Next Generation
+            </button>
+          </div>
 
-                <div class="config-row">
-                    <div class="config-group">
-                        <label for="input-width">Width</label>
-                        <input type="number" id="input-width" min="5" max="100" value="40">
-                        <label for="input-height">Height</label>
-                        <input type="number" id="input-height" min="5" max="100" value="30">
-                    </div>
-                    <div class="config-group">
-                        <label for="input-speed">Speed</label>
-                        <input type="range" id="input-speed" min="1" max="30" value="10">
-                        <span id="speed-label">10 gen/s</span>
-                    </div>
-                    <div class="config-group">
-                        <span class="config-label">Patterns</span>
-                        <button class="btn btn-small" id="btn-glider" type="button"><i class="fas fa-location-arrow"></i> Glider</button>
-                        <button class="btn btn-small" id="btn-blinker" type="button"><i class="fas fa-grip-lines"></i> Blinker</button>
-                    </div>
-                </div>
+          <div class="config-row">
+            <div class="config-group">
+              <label for="input-width">Width</label>
+              <input type="number" id="input-width" min="5" max="100" value="40" />
+              <label for="input-height">Height</label>
+              <input type="number" id="input-height" min="5" max="100" value="30" />
             </div>
-
-            <div class="info-section">
-                <div class="card">
-                    <h3><i class="fas fa-info-circle"></i> About the Game</h3>
-                    <p>The Game of Life is a zero-player game, meaning its evolution is determined by its initial state, requiring no further input.</p>
-                    <p>Cells live or die based on these simple rules:</p>
-                    <ul>
-                        <li>Any live cell with fewer than two live neighbors dies (underpopulation)</li>
-                        <li>Any live cell with two or three live neighbors lives on</li>
-                        <li>Any live cell with more than three live neighbors dies (overpopulation)</li>
-                        <li>Any dead cell with exactly three live neighbors becomes a live cell (reproduction)</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3><i class="fas fa-code"></i> Project Status</h3>
-                    <p>An interactive implementation of Conway's Game of Life.</p>
-                    <div class="status-indicator">
-                        <span class="status-dot active"></span>
-                        <span>Project structure: <strong>Complete</strong></span>
-                    </div>
-                    <div class="status-indicator">
-                        <span class="status-dot active"></span>
-                        <span>Game logic: <strong>Complete</strong></span>
-                    </div>
-                    <div class="status-indicator">
-                        <span class="status-dot active"></span>
-                        <span>UI interactions: <strong>Complete</strong></span>
-                    </div>
-                </div>
+            <div class="config-group">
+              <label for="input-speed">Speed</label>
+              <input type="range" id="input-speed" min="1" max="30" value="10" />
+              <span id="speed-label">10 gen/s</span>
             </div>
-        </main>
+            <div class="config-group">
+              <span class="config-label">Patterns</span>
+              <button class="btn btn-small" id="btn-glider" type="button">
+                <i class="fas fa-location-arrow"></i> Glider
+              </button>
+              <button class="btn btn-small" id="btn-blinker" type="button">
+                <i class="fas fa-grip-lines"></i> Blinker
+              </button>
+            </div>
+          </div>
+        </div>
 
-        <footer>
-            <p>Created to test the repository governance system | Task ID: GOL-004</p>
-            <p class="timestamp" id="timestamp"></p>
-        </footer>
+        <div class="info-section">
+          <div class="card">
+            <h3><i class="fas fa-info-circle"></i> About the Game</h3>
+            <p>
+              The Game of Life is a zero-player game, meaning its evolution is determined by its
+              initial state, requiring no further input.
+            </p>
+            <p>Cells live or die based on these simple rules:</p>
+            <ul>
+              <li>Any live cell with fewer than two live neighbors dies (underpopulation)</li>
+              <li>Any live cell with two or three live neighbors lives on</li>
+              <li>Any live cell with more than three live neighbors dies (overpopulation)</li>
+              <li>
+                Any dead cell with exactly three live neighbors becomes a live cell (reproduction)
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3><i class="fas fa-code"></i> Project Status</h3>
+            <p>An interactive implementation of Conway's Game of Life.</p>
+            <div class="status-indicator">
+              <span class="status-dot active"></span>
+              <span>Project structure: <strong>Complete</strong></span>
+            </div>
+            <div class="status-indicator">
+              <span class="status-dot active"></span>
+              <span>Game logic: <strong>Complete</strong></span>
+            </div>
+            <div class="status-indicator">
+              <span class="status-dot active"></span>
+              <span>UI interactions: <strong>Complete</strong></span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>Created to test the repository governance system | Task ID: GOL-004</p>
+        <p class="timestamp" id="timestamp"></p>
+      </footer>
     </div>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

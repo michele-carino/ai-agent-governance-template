@@ -3,12 +3,12 @@ module.exports = {
     browser: true,
     es2021: true,
     node: true,
-    jest: true
+    jest: true,
   },
   extends: ['eslint:recommended', 'prettier', 'plugin:jest/recommended'],
   parserOptions: {
     ecmaVersion: 'latest',
-    sourceType: 'module'
+    sourceType: 'module',
   },
   rules: {
     'no-console': 'off',
@@ -18,7 +18,7 @@ module.exports = {
     'jest/no-focused-tests': 'error',
     'jest/no-identical-title': 'error',
     'jest/prefer-to-have-length': 'warn',
-    'jest/valid-expect': 'error'
+    'jest/valid-expect': 'error',
   },
-  ignorePatterns: ['node_modules/', 'coverage/', '*.min.js']
+  ignorePatterns: ['node_modules/', 'coverage/', '*.min.js'],
 };

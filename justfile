@@ -22,8 +22,19 @@ spec-lint *files:
     docker compose run --rm spec-lint $targets
     echo "✅ Spec files linted"
 
+# Documentation linter (outside specs/)
+docs-lint *files:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    targets="{{files}}"
+    if [ -z "$targets" ]; then
+        targets="*.md evo/*.md"
+    fi
+    docker compose run --rm docs-lint $targets
+    echo "✅ Documentation files linted"
+
 # Complete pipeline
-check: lint test
+check: lint format-check test
     @echo "✅ All checks passed."
 
 import 'stack.just'
