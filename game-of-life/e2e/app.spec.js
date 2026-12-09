@@ -271,6 +271,46 @@ test.describe("Conway's Game of Life Live E2E Suite", () => {
     await page.click('#btn-pause');
   });
 
+  test('T12b: pattern seeding replaces the grid and shows status feedback', async ({ page }) => {
+    await page.goto('/');
+
+    // Hand-drawn cells far from the center
+    await clickCell(page, 0, 0);
+    await clickCell(page, 29, 39);
+
+    // Seeding a pattern replaces the grid: only the canonical 5 glider cells remain
+    await page.click('#btn-glider');
+    const expectedGlider = [
+      [13, 19],
+      [14, 20],
+      [15, 18],
+      [15, 19],
+      [15, 20],
+    ];
+    expect(await getLiveCells(page)).toEqual(expectedGlider);
+    await expect(page.locator('#status-message')).toContainText('Glider placed at center');
+
+    // Switching patterns replaces instead of merging
+    await page.click('#btn-blinker');
+    expect(await getLiveCells(page)).toEqual([
+      [14, 18],
+      [14, 19],
+      [14, 20],
+    ]);
+    await expect(page.locator('#status-message')).toContainText('Blinker placed at center');
+
+    // Pattern clicks while running are ignored and reported via status message
+    await page.click('#btn-start');
+    await page.click('#btn-glider');
+    await expect(page.locator('#status-message')).toContainText('paused');
+    expect(await getLiveCells(page)).toEqual([
+      [14, 18],
+      [14, 19],
+      [14, 20],
+    ]);
+    await page.click('#btn-pause');
+  });
+
   test('T13-T18: simulation lifecycle controls (next, start, idempotent start, pause, reset)', async ({
     page,
   }) => {
@@ -407,6 +447,9 @@ test.describe("Conway's Game of Life Live E2E Suite", () => {
     await expect(page.locator('#btn-next')).toBeVisible();
     await expect(page.locator('#btn-glider')).toBeVisible();
     await expect(page.locator('#btn-blinker')).toBeVisible();
+
+    // Controls & Patterns legend is visible on mobile
+    await expect(page.locator('.card', { hasText: 'Controls & Patterns Legend' })).toBeVisible();
 
     // T24/T25: Live-reload WebSocket script is injected and connects cleanly
     const hasWsScript = await page.evaluate(() =>

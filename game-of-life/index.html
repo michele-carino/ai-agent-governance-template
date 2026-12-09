@@ -57,17 +57,72 @@
             </div>
             <div class="config-group">
               <span class="config-label">Patterns</span>
-              <button class="btn btn-small" id="btn-glider" type="button">
+              <button
+                class="btn btn-small"
+                id="btn-glider"
+                type="button"
+                title="Place a 5-cell Glider (spaceship that travels diagonally) at the center. Replaces the current grid."
+              >
                 <i class="fas fa-location-arrow"></i> Glider
               </button>
-              <button class="btn btn-small" id="btn-blinker" type="button">
+              <button
+                class="btn btn-small"
+                id="btn-blinker"
+                type="button"
+                title="Place a 3-cell Blinker (oscillator with period 2) at the center. Replaces the current grid."
+              >
                 <i class="fas fa-grip-lines"></i> Blinker
               </button>
             </div>
           </div>
+
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
         </div>
 
         <div class="info-section">
+          <div class="card">
+            <h3><i class="fas fa-book-open"></i> Controls &amp; Patterns Legend</h3>
+            <ul>
+              <li>
+                <strong>Cells:</strong> dark squares are alive, light squares are dead. Click or tap
+                a cell on the canvas to toggle it while the simulation is stopped or paused.
+              </li>
+              <li>
+                <strong>Start Simulation:</strong> captures the current grid as the reset seed and
+                starts the generation loop.
+              </li>
+              <li>
+                <strong>Pause:</strong> halts the loop and re-enables editing and manual steps.
+              </li>
+              <li>
+                <strong>Reset:</strong> restores the last captured seed (or clears the grid if the
+                simulation has never started).
+              </li>
+              <li>
+                <strong>Next Generation:</strong> advances exactly one generation while paused or
+                stopped.
+              </li>
+              <li>
+                <strong>Width / Height:</strong> resize the grid (5–100 cells per axis); resizing
+                clears the grid and seed.
+              </li>
+              <li>
+                <strong>Speed:</strong> set the simulation speed from 1 to 30 generations/second.
+              </li>
+              <li>
+                <strong>Glider:</strong> a 5-cell spaceship that travels diagonally across the grid.
+              </li>
+              <li>
+                <strong>Blinker:</strong> a 3-cell oscillator that alternates between horizontal and
+                vertical with period 2.
+              </li>
+              <li>
+                <strong>Pattern buttons</strong> replace the current grid with the centered pattern
+                and are ignored while the simulation is running.
+              </li>
+            </ul>
+          </div>
+
           <div class="card">
             <h3><i class="fas fa-info-circle"></i> About the Game</h3>
             <p>

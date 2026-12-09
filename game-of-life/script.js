@@ -171,6 +171,7 @@ const gameState = {
   speed: DEFAULT_SPEED,
   timerId: null,
   cellSize: CELL_SIZE,
+  statusMessage: '', // transient UI feedback (pattern placement, ignored clicks)
 };
 
 // Reset the game state to defaults (used by tests and after dimension changes)
@@ -185,6 +186,14 @@ function resetGameState() {
   gameState.running = false;
   gameState.seed = null;
   gameState.speed = DEFAULT_SPEED;
+  gameState.statusMessage = '';
+}
+
+// Update the transient status message and mirror it into #status-message
+function setStatusMessage(message) {
+  gameState.statusMessage = message;
+  const statusElement = document.getElementById('status-message');
+  if (statusElement) statusElement.textContent = message;
 }
 
 // =====================================================================
@@ -323,13 +332,25 @@ function setDimensions(widthValue, heightValue) {
   render();
 }
 
-// Seed a named pattern centered on the grid (only when not running)
+// Seed a named pattern centered on the grid (only when not running).
+// Seeding replaces the current grid so switching patterns never merges cells.
 function seedPattern(name) {
-  if (gameState.running) return;
+  if (gameState.running) {
+    setStatusMessage('Patterns can only be placed while the simulation is paused.');
+    return;
+  }
   const cells = getPattern(name);
   if (!cells) return;
   const [startRow, startCol] = centerPlacement(gameState.width, gameState.height, cells);
-  gameState.grid = placePattern(gameState.grid, cells, startRow, startCol);
+  gameState.grid = placePattern(
+    createGrid(gameState.width, gameState.height),
+    cells,
+    startRow,
+    startCol
+  );
+  setStatusMessage(
+    `${name.charAt(0).toUpperCase() + name.slice(1)} placed at center — click Start Simulation or Next Generation.`
+  );
   render();
 }
 
@@ -473,5 +494,6 @@ if (typeof module !== 'undefined' && module.exports) {
     render,
     drawGrid,
     updateTimestamp,
+    setStatusMessage,
   };
 }

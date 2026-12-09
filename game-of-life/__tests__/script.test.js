@@ -23,6 +23,7 @@ const {
   seedPattern,
   onCanvasClick,
   render,
+  setStatusMessage,
 } = require('../script.js');
 
 describe('Game of Life utilities', () => {
@@ -441,6 +442,22 @@ describe('Interactive game (GOL-004)', () => {
       expect(countLive(gameState.grid)).toBe(5);
     });
 
+    it('should replace the grid so seeding a pattern never merges cells', () => {
+      // Hand-drawn cells far from the center
+      toggleCell(gameState.grid, 0, 0);
+      toggleCell(gameState.grid, 29, 39);
+      seedPattern('glider');
+      expect(countLive(gameState.grid)).toBe(5);
+      expect(gameState.grid[0][0]).toBe(false);
+      expect(gameState.grid[29][39]).toBe(false);
+    });
+
+    it('should replace the grid when switching between patterns', () => {
+      seedPattern('glider');
+      seedPattern('blinker');
+      expect(countLive(gameState.grid)).toBe(3);
+    });
+
     it('should not seed while the simulation is running', () => {
       startSimulation();
       seedPattern('glider');
@@ -450,6 +467,26 @@ describe('Interactive game (GOL-004)', () => {
     it('should ignore an unknown pattern', () => {
       seedPattern('nonexistent');
       expect(countLive(gameState.grid)).toBe(0);
+    });
+  });
+
+  describe('setStatusMessage', () => {
+    it('should store the message in game state', () => {
+      setStatusMessage('Glider placed at center');
+      expect(gameState.statusMessage).toBe('Glider placed at center');
+    });
+
+    it('should mirror the message into #status-message when present', () => {
+      document.body.innerHTML = '<p id="status-message"></p>';
+      setStatusMessage('Blinker placed at center');
+      expect(document.getElementById('status-message').textContent).toBe(
+        'Blinker placed at center'
+      );
+    });
+
+    it('should not throw when #status-message is absent', () => {
+      document.body.innerHTML = '';
+      expect(() => setStatusMessage('ignored')).not.toThrow();
     });
   });
 
